@@ -404,6 +404,26 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .mini-task{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.55);border-radius:11px;padding:9px 11px;margin-bottom:6px;font-size:12.5px;color:#4A4A4A}
 .mini-task em{font-style:normal;font-size:11px;color:#9A9A9A;flex:none}
 .mini-task.reco em{color:var(--blue);font-size:15px;font-weight:700}
+
+/* Today 日期条 + 档期联动面板 */
+.daypanel{background:var(--card);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:22px;padding:6px 6px 4px;margin-bottom:14px;box-shadow:0 4px 18px rgba(50,80,120,.06)}
+.weekbar{display:flex;align-items:center;gap:2px}
+.wk-prev,.wk-next{width:24px;flex:none;text-align:center;font-size:20px;color:#9AA8B6;cursor:pointer;padding:6px 0}
+.weekdays{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.wday{text-align:center;padding:7px 0 6px;border-radius:14px;cursor:pointer;transition:background .2s}
+.wday .wd{font-size:10px;color:#9AA8B6;display:block}
+.wday .dn{font-size:14px;font-weight:700;color:#4A5A6A;display:block;margin:3px auto 0;width:30px;height:30px;line-height:30px;border-radius:50%}
+.wday .dots{display:flex;gap:2px;justify-content:center;margin-top:4px;height:4px}
+.wday .dots i{width:4px;height:4px;border-radius:50%;display:block}
+.wday.on .dn{background:var(--blue);color:#fff;box-shadow:0 3px 9px rgba(0,154,231,.35)}
+.wday.on .wd{color:var(--blue);font-weight:700}
+.wday.istoday .dn{border:1.5px solid var(--blue)}
+.schedule-head{display:flex;align-items:baseline;justify-content:space-between;padding:9px 9px 6px;border-top:1px solid rgba(0,0,0,.05);margin-top:4px}
+.schedule-head>span:first-child{font-size:13px;font-weight:650;color:#5A6B7B}
+.daypanel .timeline{padding:0 5px 6px}
+.daypanel .timeline:before{left:58px}
+.tl-fade{animation:tlFade .28s ease}
+@keyframes tlFade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -540,7 +560,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <!-- ===== Today ===== -->
       <div data-page-node-id="eVrHfhQNDzSbWwB98pWhz6" class="page" id="today">
         <div class="td-top">
-          <div><h1 data-page-node-id="66xFg7HO0BeaoiGitJ03De" style="margin-bottom:2px">Today</h1><div class="date" data-page-node-id="zOHQlVRMzzfkAeJZPElD37" style="margin:0">12月11日 周五 · 晚上好</div></div>
+          <div><h1 data-page-node-id="66xFg7HO0BeaoiGitJ03De" style="margin-bottom:2px">Today</h1><div class="date" data-page-node-id="zOHQlVRMzzfkAeJZPElD37" id="topDate" style="margin:0">12月11日 周五 · 晚上好</div></div>
           <div class="td-set" data-go="settings" title="设置">⚙</div>
         </div>
 
@@ -551,15 +571,15 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         </div>
         <div class="prefbar">⚙ 内容偏好设置：结合你的日程、待办和近期关注，梳理今天最重要的事</div>
 
-        <!-- 今日档期：一条时间轴统一任务/财务/健康（参考视频时间段清单 + 图5作息轴） -->
-        <div class="group">今日档期 <span class="gsub">按时间 · 点圈勾选完成</span></div>
-        <div class="timeline">
-          <div class="tl-item done"><span class="tl-time">07:00</span><span class="tl-dot done"></span><div class="tl-body"><b>起床 · 作息</b><div class="tl-sub">喝水、简单拉伸，开启今天</div></div><span class="tl-check done">✓</span></div>
-          <div class="tl-item"><span class="tl-time">09:30</span><span class="tl-dot work"></span><div class="tl-body"><b>投资项目讨论会闹钟</b><div class="tl-sub">任务 · 重复</div></div><span class="tl-check">○</span></div>
-          <div class="tl-item"><span class="tl-time">12:30</span><span class="tl-dot money"></span><div class="tl-body"><b>午饭 ¥28</b><div class="tl-sub">记账 · 已计入日常账本</div></div><span class="tl-check">○</span></div>
-          <div class="tl-item"><span class="tl-time">15:00</span><span class="tl-dot health"></span><div class="tl-body"><b>出门走 20–30 分钟</b><div class="tl-sub">健康 · 今日运动</div></div><span class="tl-check">○</span></div>
-          <div class="tl-item"><span class="tl-time">18:00</span><span class="tl-dot work"></span><div class="tl-body"><b>本周复盘材料整理</b><div class="tl-sub">任务 · 已匹配订单</div></div><span class="tl-check">○</span></div>
-          <div class="tl-item"><span class="tl-time">23:00</span><span class="tl-dot sleep"></span><div class="tl-body"><b>上床睡觉 · 作息目标</b><div class="tl-sub">连续 3 天晚睡，今晚试试 23:00 前</div></div><span class="tl-check">○</span></div>
+        <!-- 日期条 + 今日档期：切换日期联动时间轴（参考图日历视图） -->
+        <div class="daypanel">
+          <div class="weekbar" id="weekBar">
+            <span class="wk-prev" data-week="-1">‹</span>
+            <div class="weekdays" id="weekDays"></div>
+            <span class="wk-next" data-week="1">›</span>
+          </div>
+          <div class="schedule-head"><span>今日档期</span><span class="gsub" id="scheduleDate">12月11日 周五 · 点圈勾选完成</span></div>
+          <div class="timeline" id="todayTimeline"></div>
         </div>
 
         <!-- 分类概览：有收有放 -->
@@ -897,9 +917,85 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===id)});
     document.querySelectorAll('.side button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
     if(id==='ob-know'){var selImg=document.querySelector('[data-avatar].sel img'),ka=document.getElementById('knowAvatar');if(selImg&&ka)ka.src=selImg.src}
+    if(id==='today'&&typeof renderToday==='function') renderToday();
     screen.scrollTop=0;
     var p=document.getElementById(id); if(p) p.scrollTop=0;
   }
+
+  /* ===== Today 日期条 + 档期联动 ===== */
+  var TODAY_KEY='12/11';
+  var selKey=TODAY_KEY, weekOffset=0;
+  var WDN=['日','一','二','三','四','五','六'];
+  var PTYPE={'work':'#009AE7','money':'#E8A33D','health':'#4FC9AE','sleep':'#8A7BC8','life':'#9AA8B6'};
+  var WEEK_PLANS={
+    '12/06':[['08:30','起床 · 作息','喝水、简单拉伸','life',1],['10:00','一周复盘整理','把本周事项归档','work',1],['15:00','出门散步 30 分钟','健康 · 户外','health',0],['20:00','列下周 3 件要事','工作衔接助手','work',0],['23:00','上床睡觉','作息目标','sleep',0]],
+    '12/07':[['07:00','起床 · 作息','开启新一周','life',1],['09:30','投资项目讨论会','任务 · 重复','work',1],['12:30','午饭 ¥32','记账 · 日常账本','money',1],['18:00','创建本周复盘日程','日历安排','work',0],['23:00','上床睡觉','作息目标','sleep',0]],
+    '12/08':[['07:10','起床 · 作息','','life',1],['11:00','邮件今日速览','为你推荐任务','work',1],['13:00','午饭 ¥26','记账 · 日常账本','money',1],['16:30','健身 40 分钟','健康 · 力量训练','health',0],['23:15','入睡目标','上床与入睡分开记','sleep',0]],
+    '12/09':[['07:00','起床 · 作息','','life',1],['10:00','行业动态监控','关注公司/关键词','work',0],['12:00','午饭 ¥30','记账 · 日常账本','money',0],['19:00','每周项目进展汇总','为你推荐任务','work',0],['23:00','上床睡觉','作息目标','sleep',0]],
+    '12/10':[['07:20','起床 · 作息','','life',1],['09:00','截止事项提前检查','提前发现 Deadline','work',1],['12:40','午饭 ¥28','记账 · 日常账本','money',1],['15:00','出门走 20–30 分钟','健康 · 今日运动','health',1],['22:50','上床睡觉','作息目标','sleep',1]],
+    '12/11':[['07:00','起床 · 作息','喝水、简单拉伸，开启今天','life',1],['09:30','投资项目讨论会闹钟','任务 · 重复','work',0],['12:30','午饭 ¥28','记账 · 已计入日常账本','money',0],['15:00','出门走 20–30 分钟','健康 · 今日运动','health',0],['18:00','本周复盘材料整理','任务 · 已匹配订单','work',0],['23:00','上床睡觉 · 作息目标','连续 3 天晚睡，今晚试试 23:00 前','sleep',0]],
+    '12/12':[['08:30','睡到自然醒','周末 · 作息','life',0],['11:00','每周健康训练回顾','健康 · 周复盘','health',0],['14:00','订阅扣费检查','为推荐任务','money',0],['16:00','未完成事项跟进','工作衔接助手','work',0],['23:30','上床睡觉','作息目标','sleep',0]]
+  };
+  var TPL={
+    0:[['09:00','一周复盘与整理','工作衔接助手','work'],['15:00','户外散步 30 分钟','健康 · 轻运动','health'],['20:00','列下周要事','为你推荐','work']],
+    1:[['09:30','项目例会与纪要','任务 · 重复','work'],['12:30','午饭记账','日常账本','money'],['18:00','本周日程梳理','日历安排','work']],
+    2:[['10:00','邮件今日速览','为你推荐','work'],['13:00','午饭记账','日常账本','money'],['16:30','力量训练 40 分钟','健康','health']],
+    3:[['10:00','行业动态监控','关注关键词','work'],['12:00','午饭记账','日常账本','money'],['19:00','项目进展汇总','为你推荐','work']],
+    4:[['09:00','截止事项检查','提前发现 Deadline','work'],['15:00','出门走 20–30 分钟','健康','health'],['23:00','上床睡觉','作息目标','sleep']],
+    5:[['09:30','投资项目讨论会','任务 · 重复','work'],['12:30','午饭记账','日常账本','money'],['18:00','复盘材料整理','任务','work']],
+    6:[['10:00','健康训练回顾','健康 · 周复盘','health'],['14:00','订阅扣费检查','财务记账','money'],['16:00','未完成事项跟进','工作衔接助手','work']]
+  };
+  var planCache={};
+  function planFor(key,dow){
+    if(planCache[key]) return planCache[key];
+    var arr;
+    if(WEEK_PLANS[key]) arr=WEEK_PLANS[key].map(function(x){return x.slice()});
+    else arr=TPL[dow].map(function(x){return [x[0],x[1],x[2],x[3],0]});
+    planCache[key]=arr; return arr;
+  }
+  function renderWeek(){
+    var wrap=document.getElementById('weekDays'); if(!wrap) return;
+    wrap.innerHTML='';
+    var base=new Date(2026,11,6+weekOffset*7);
+    for(var i=0;i<7;i++){
+      var d=new Date(base.getTime()); d.setDate(base.getDate()+i);
+      var key=(d.getMonth()+1)+'/'+d.getDate();
+      var plan=planFor(key,d.getDay());
+      var dots='',shown=0;
+      for(var j=0;j<plan.length&&shown<3;j++){var tp=plan[j][3];if(tp==='life')continue;dots+='<i style="background:'+PTYPE[tp]+'"></i>';shown++}
+      var el=document.createElement('div');
+      el.className='wday'+(key===selKey?' on':'')+(key===TODAY_KEY?' istoday':'');
+      el.dataset.key=key;
+      el.innerHTML='<span class="wd">'+WDN[d.getDay()]+'</span><span class="dn">'+d.getDate()+'</span><div class="dots">'+dots+'</div>';
+      wrap.appendChild(el);
+    }
+    var m=base.getMonth()+1;
+    document.getElementById('scheduleDate').textContent=m+'月 · 点圈勾选完成';
+  }
+  function renderTimeline(){
+    var tl=document.getElementById('todayTimeline'); if(!tl) return;
+    var plan=planFor(selKey,0), html='';
+    plan.forEach(function(x,idx){
+      var type=x[3],done=x[4]?1:0;
+      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'"><span class="tl-time">'+x[0]+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub">'+(x[2]||'&nbsp;')+'</div></div><span class="tl-check'+(done?' done':'')+'">'+(done?'✓':'○')+'</span></div>';
+    });
+    tl.innerHTML=html; tl.classList.remove('tl-fade'); void tl.offsetWidth; tl.classList.add('tl-fade');
+    var p=selKey.split('/'),dow=WDN[new Date(2026,parseInt(p[0])-1,parseInt(p[1])).getDay()];
+    document.getElementById('scheduleDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 点圈勾选完成';
+    if(selKey===TODAY_KEY) document.getElementById('topDate').textContent='12月11日 周五 · 晚上好';
+    else document.getElementById('topDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 预览';
+  }
+  function renderToday(){renderWeek();renderTimeline()}
+  function switchDay(key){selKey=key;renderWeek();renderTimeline()}
+  function switchWeek(dir){
+    var curParts=selKey.split('/');
+    var dow=new Date(2026,parseInt(curParts[0])-1,parseInt(curParts[1])).getDay();
+    weekOffset+=dir;
+    var base=new Date(2026,11,6+weekOffset*7); base.setDate(base.getDate()+dow);
+    selKey=(base.getMonth()+1)+'/'+base.getDate();
+    renderToday();
+  }
+
   function openSheet(key){
     var s=sheets[key]; if(!s) return;
     document.getElementById('sheetIcon').textContent=s[0];
@@ -917,6 +1013,8 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     aiIn.addEventListener('focus',function(){var kp=document.querySelector('#ob-ainame .keypad');if(kp)kp.classList.add('show')});
     aiIn.addEventListener('input',function(){var n=aiIn.value.trim()||'小伴';var els=document.querySelectorAll('.aiNameEcho');els.forEach(function(el){el.textContent=n})});
   }
+  var wb=document.getElementById('weekBar'),tsx=0;
+  if(wb){wb.addEventListener('touchstart',function(e){tsx=e.touches[0].clientX},{passive:true});wb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tsx;if(Math.abs(dx)>40){switchWeek(dx<0?1:-1)}},{passive:true})}
   var rnd=document.getElementById('btnRandomName');
   if(rnd) rnd.addEventListener('click',function(){var names=['小伴','团团','阿智','元气','星宝','小满'];var el=document.getElementById('aiNameInput');if(el){el.value=names[Math.floor(Math.random()*names.length)];el.focus()}});
   var nameIn=document.getElementById('nameInput');
@@ -930,7 +1028,9 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     if(e.target.closest('[data-close]')||e.target===mask){closeSheet();return}
     var t=e.target.closest('.tab'); if(t){go(t.dataset.tab);return}
     var fd=e.target.closest('[data-fold]'); if(fd){fd.classList.toggle('open');return}
-    var tk=e.target.closest('.tl-check'); if(tk){tk.classList.toggle('done');tk.parentNode.classList.toggle('done');return}
+    var wd=e.target.closest('.wday'); if(wd){switchDay(wd.dataset.key);return}
+    var wk=e.target.closest('[data-week]'); if(wk){switchWeek(parseInt(wk.dataset.week));return}
+    var tk=e.target.closest('.tl-check'); if(tk){var it=tk.parentNode,idx=parseInt(it.dataset.idx),arr=planFor(selKey,0);arr[idx][4]=arr[idx][4]?0:1;renderTimeline();return}
     var tt=e.target.closest('[data-toast]'); if(tt){toast(tt.dataset.toast);return}
     var seg=e.target.closest('.seg span'); if(seg){seg.parentNode.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});seg.classList.add('on');return}
     var chip=e.target.closest('.chip'); if(chip&&chip.parentNode.classList.contains('tabs-h')){chip.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});chip.classList.add('on')}
@@ -942,7 +1042,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     clock.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
   }
   tick();setInterval(tick,30000);
-  go('onboard');
+    go('onboard');
 })();
 </script>
 
