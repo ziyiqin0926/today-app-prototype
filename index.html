@@ -276,24 +276,24 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .mico.human{background:linear-gradient(145deg,#F6C177,#E89B4C)}
 .hist-item{background:rgba(255,255,255,.5)}
 
-/* 了解确认页 · 和伴 AI 情绪研究（深色研究卡片 + 分段渐显） */
-.know-research{background:linear-gradient(155deg,#1b2431 0%,#243043 52%,#1a2330 100%);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:20px 19px 22px;margin-top:6px;box-shadow:0 12px 28px rgba(18,32,52,.18)}
-.kr-kicker{font-size:10px;letter-spacing:2.4px;color:#7FD8C4;margin-bottom:7px;font-weight:600}
-.kr-title{font-size:19px;font-weight:700;line-height:1.45;color:#F3F7FB;letter-spacing:.4px}
-.kr-title em{font-style:normal;color:#7FD8C4}
-.kr-head{display:flex;align-items:center;gap:11px;margin:15px 0 13px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.1)}
-.kr-head .know-avatar{width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.14);overflow:hidden;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+/* 了解确认页 · 和伴 AI 情绪研究（浅色主题 + 分段渐显 + 重点词点亮） */
+.know-research{background:var(--card);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:20px 19px 22px;margin-top:6px;box-shadow:var(--shadow)}
+.kr-kicker{font-size:10px;letter-spacing:2.4px;color:var(--blue);margin-bottom:7px;font-weight:700}
+.kr-title{font-size:19px;font-weight:750;line-height:1.45;color:#2B3A4A;letter-spacing:.4px}
+.kr-head{display:flex;align-items:center;gap:11px;margin:15px 0 13px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.kr-head .know-avatar{width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.85);overflow:hidden;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.1)}
 .kr-head .know-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.kr-name{font-size:14px;font-weight:650;color:#F3F7FB}
-.kr-sub{font-size:11.5px;color:#9FB0C2;margin-top:3px;display:block}
-.kr-p{font-size:12.8px;line-height:1.85;color:#C7D2DE;margin:0 0 13px}
-.kr-hl{color:#7FD8C4;font-weight:650}
-.kr-mood{margin:13px 0 15px;padding:12px 13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.kr-name{font-size:14px;font-weight:700;color:#2B3A4A}
+.kr-sub{font-size:11.5px;color:#7A7A7A;margin-top:3px;display:block}
+.kr-p{font-size:13px;line-height:1.9;color:#4A4A4A;margin:0 0 13px}
+.kr-hl{font-weight:700;color:#8A9AA8;transition:color .5s ease,background .5s ease;border-radius:4px}
+.kr-em{font-weight:700;color:#8A9AA8;background:transparent;padding:0 2px;border-radius:5px;transition:color .5s ease,background .5s ease}
+.kr-mood{margin:13px 0 15px;padding:12px 13px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);border-radius:14px}
 .kr-mood .mood-bar{display:flex;gap:5px;height:26px;align-items:flex-end}
-.kr-mood .mood-bar i{flex:1;height:100%;background:var(--h);border-radius:6px;opacity:.92;box-shadow:0 2px 5px rgba(0,0,0,.15)}
-.kr-mood .mood-label{font-size:10.5px;color:#A7B6C6;margin-top:9px;text-align:center;line-height:1.6}
-.kr-vision{margin-top:16px;padding:15px 13px;border-radius:15px;background:linear-gradient(135deg,rgba(127,216,196,.16),rgba(123,200,246,.11));border:1px solid rgba(127,216,196,.3);text-align:center;font-size:14px;font-weight:650;color:#EAF6F2;line-height:1.8}
-.kr-vision em{font-style:normal;color:#7FD8C4}
+.kr-mood .mood-bar i{flex:1;height:100%;background:var(--h);border-radius:6px;opacity:.9;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.kr-mood .mood-label{font-size:10.5px;color:#7A7A7A;margin-top:9px;text-align:center;line-height:1.6}
+.kr-vision{margin-top:16px;padding:15px 13px;border-radius:15px;background:linear-gradient(135deg,rgba(0,154,231,.12),rgba(123,200,246,.1));border:1px solid rgba(0,154,231,.2);text-align:center;font-size:14px;font-weight:700;color:#2B3A4A;line-height:1.8}
+.kr-vision em{font-style:normal;color:var(--blue)}
 .kr-anim{opacity:0;transform:translateY(10px)}
 #ob-know.show .kr-anim{animation:krIn .5s ease forwards}
 #ob-know.show .kr-anim:nth-child(1){animation-delay:.04s}
@@ -304,26 +304,38 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 #ob-know.show .kr-anim:nth-child(6){animation-delay:.52s}
 #ob-know.show .kr-anim:nth-child(7){animation-delay:.62s}
 @keyframes krIn{to{opacity:1;transform:none}}
+/* 重点词延后点亮：先中性、后主题蓝 */
+#ob-know.show .kr-hl{animation:krLight .5s ease 1.0s forwards}
+#ob-know.show .kr-em{animation:krLight .5s ease 1.5s forwards}
+@keyframes krLight{to{color:#0084C4;background:rgba(0,154,231,.13)}}
 
 
-/* 感谢页：深色研究卡片 + 逐段浮现 + 关键词点亮（参考视频节奏） */
-.thanks-card{background:linear-gradient(160deg,#151922 0%,#1e2532 58%,#151922 100%);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 20px 30px;margin:42px 0 0;box-shadow:0 14px 32px rgba(10,18,32,.22)}
-.th-title{text-align:center;font-size:20px;font-weight:700;color:#F2F6FA;margin-bottom:24px;letter-spacing:1px;line-height:1.5}
-.th-line{font-size:13.5px;line-height:2.05;color:#C7D2DE;margin-bottom:17px;opacity:0;transform:translateY(12px);filter:blur(5px)}
-.th-line em{font-style:normal;color:#7FD8C4;font-weight:600}
-.th-kw{font-weight:700;opacity:.28}
-#ob-thanks.show .th-anim{animation:thIn .9s cubic-bezier(.22,.8,.3,1) forwards}
+/* 感谢页：浅色主题卡片 + 文字先浮现 → 重点词依次点亮（参考视频节奏） */
+.thanks-card{background:var(--card);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:22px 20px 20px;margin:34px 0 0;box-shadow:var(--shadow)}
+.th-title{text-align:center;font-size:21px;font-weight:750;color:#2B3A4A;margin-bottom:20px;letter-spacing:1px;line-height:1.5}
+.th-line{font-size:13.5px;line-height:1.95;color:#4A4A4A;margin-bottom:14px;text-align:center;opacity:0;transform:translateY(10px);filter:blur(4px)}
+.th-line em{font-style:normal;color:#8A9AA8;font-weight:700;transition:color .5s ease}
+.th-kw{font-weight:700;color:#5A6A78;padding:0 2px;border-radius:6px;transition:color .5s ease,background .5s ease}
+.th-anim{opacity:0;transform:translateY(10px);filter:blur(4px)}
+#ob-thanks.show .th-anim{animation:thIn .8s cubic-bezier(.22,.8,.3,1) forwards}
 #ob-thanks.show .th-anim:nth-child(1){animation-delay:.1s}
-#ob-thanks.show .th-anim:nth-child(2){animation-delay:.8s}
-#ob-thanks.show .th-anim:nth-child(3){animation-delay:1.6s}
-#ob-thanks.show .th-anim:nth-child(4){animation-delay:2.4s}
+#ob-thanks.show .th-anim:nth-child(2){animation-delay:.65s}
+#ob-thanks.show .th-anim:nth-child(3){animation-delay:1.5s}
 @keyframes thIn{to{opacity:1;transform:none;filter:blur(0)}}
-#ob-thanks.show .th-green{animation:thGreen .8s ease 1.05s forwards}
-#ob-thanks.show .th-yellow{animation:thYellow .8s ease 1.22s forwards}
-#ob-thanks.show .th-red{animation:thRed .8s ease 1.39s forwards}
-@keyframes thGreen{to{opacity:1;color:#A3B8A5;text-shadow:0 0 14px rgba(163,184,165,.45)}}
-@keyframes thYellow{to{opacity:1;color:#DBCBA4;text-shadow:0 0 14px rgba(219,203,164,.45)}}
-@keyframes thRed{to{opacity:1;color:#C6A0A0;text-shadow:0 0 14px rgba(198,160,160,.45)}}
+/* 三个重点词依次点亮：聊天=绿 / 定任务=黄 / 匹配下单=红（莫兰迪，浅底可读） */
+#ob-thanks.show .th-green{animation:thGreen .5s ease 1.25s forwards}
+#ob-thanks.show .th-yellow{animation:thYellow .5s ease 1.5s forwards}
+#ob-thanks.show .th-red{animation:thRed .5s ease 1.75s forwards}
+@keyframes thGreen{to{color:#4E8365;background:rgba(126,171,143,.18)}}
+@keyframes thYellow{to{color:#96793C;background:rgba(214,190,124,.24)}}
+@keyframes thRed{to{color:#A96060;background:rgba(198,137,137,.18)}}
+#ob-thanks.show .th-line em{animation:thBlue .5s ease 2.3s forwards}
+@keyframes thBlue{to{color:#0084C4}}
+/* 隐私与安全：单独成块，延后浮现 */
+.th-privacy{margin-top:18px;padding:14px 15px;background:rgba(255,255,255,.6);border:1px solid rgba(0,154,231,.18);border-radius:15px;font-size:12px;line-height:1.85;color:#5A6A78;text-align:center;box-shadow:0 4px 14px rgba(40,60,90,.05);opacity:0;transform:translateY(10px)}
+.th-privacy b{color:#2B3A4A;font-weight:700}
+#ob-thanks.show .th-privacy{animation:thIn .7s cubic-bezier(.22,.8,.3,1) 2.6s forwards}
+@keyframes thBlue2{to{color:#0084C4}}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -386,7 +398,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
             <div class="mood-bar"><i style="--h:#7BC8F6"></i><i style="--h:#A88BE8"></i><i style="--h:#F6C177"></i><i style="--h:#7BD5A0"></i><i style="--h:#F08FA0"></i></div>
             <div class="mood-label">情绪可视化 · 把理不清说不明的感受，变成看得见的色彩与文字</div>
           </div>
-          <p class="kr-p kr-anim">小伴不只能记录——生活需求匹配、技能变现、日程管理、工作衔接助手、财务记账、健康数据管理，都在我的能力范围内。想到什么直接说出来就好，功能上的想法也欢迎随时反馈。</p>
+          <p class="kr-p kr-anim">小伴不只能记录——<span class="kr-em">生活需求匹配</span>、<span class="kr-em">技能变现</span>、<span class="kr-em">日程管理</span>、<span class="kr-em">工作衔接助手</span>、<span class="kr-em">财务记账</span>、<span class="kr-em">健康数据管理</span>，都在我的能力范围内。想到什么直接说出来就好，功能上的想法也欢迎随时反馈。</p>
           <div class="kr-vision kr-anim">AI 能成为"生活的工具"<br>而人才能成为<em>"生活的意义本身"</em></div>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="ob-thanks">继续</button><div class="ob-note">可随时修改</div></div>
@@ -399,7 +411,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           <div class="th-title th-anim">「 谢谢你的信任 」</div>
           <div class="th-line th-anim">每一次的<span class="th-kw th-green">聊天</span>、<span class="th-kw th-yellow">定任务</span>、<span class="th-kw th-red">匹配下单</span>，你都在为人类在情绪数据与 AI 的研究添砖加瓦。</div>
           <div class="th-line th-anim">你提供的每一块砖瓦，正在建起无数栋高楼大厦。<em>感谢有你同行。</em></div>
-          <div class="th-line th-anim">你的隐私与安全，是我们最重要的事情。一切都由你掌控，你可以随时永久删除自己的数据。</div>
+          <div class="th-privacy"><b>你的隐私与安全，是我们最重要的事情。</b><br>一切都由你掌控，你可以随时永久删除自己的数据。</div>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="today">继续</button></div>
       </div>
