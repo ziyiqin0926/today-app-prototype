@@ -381,7 +381,13 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .timeline{position:relative;padding:2px 0 4px}
 .timeline:before{content:"";position:absolute;left:118px;top:16px;bottom:22px;width:1px;background:rgba(0,154,231,.18)}
 .tl-item{display:flex;align-items:center;gap:8px;position:relative;padding:11px 12px 11px 10px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);border-radius:15px;margin-bottom:9px;min-height:58px}
-.tl-time{font-size:11.5px;color:#6B7B8B;font-weight:700;width:84px;flex:none;font-variant-numeric:tabular-nums}
+.tl-time{font-size:11.5px;color:#6B7B8B;font-weight:700;width:84px;flex:none;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:3px}
+.tl-time .tq{font-style:normal;font-size:9px;font-weight:700;padding:1px 3px;border-radius:4px;line-height:1.25;text-align:center;white-space:nowrap}
+.tl-time .tq.q1{background:rgba(217,83,83,.14);color:#B54848}
+.tl-time .tq.q2{background:rgba(214,155,44,.17);color:#A87C2F}
+.tl-time .tq.q3{background:rgba(74,123,214,.14);color:#3A63B0}
+.tl-time .tq.q4{background:rgba(47,165,127,.15);color:#24866A}
+.tl-rem{display:inline-block;margin-left:6px;font-size:10px;color:#A87C2F;background:rgba(214,155,44,.14);padding:1px 5px;border-radius:5px}
 .tl-dot{width:13px;height:13px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--blue);flex:none;z-index:1}
 .tl-dot.money{background:#E8A33D;box-shadow:0 0 0 1.5px #E8A33D}
 .tl-dot.health{background:#4FC9AE;box-shadow:0 0 0 1.5px #4FC9AE}
@@ -599,6 +605,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .te-tags span.rem{background:rgba(214,155,44,.15);color:#A87C2F}
 .te-toolbar{position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(255,255,255,.88);border-top:1px solid rgba(0,0,0,.05);display:flex;align-items:center;gap:20px;padding:0 22px;color:#6E7C8B;font-size:17px}
 .te-toolbar .grow{flex:1}
+.te-toolbar .te-save{color:#fff;background:var(--blue);border-radius:99px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer}
 .ep-month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0 12px}
 .ep-month .ep-h,.ep-month span{text-align:center;font-size:11px;color:#8A98A6;padding:5px 0}
 .ep-month span.day{border-radius:9px;cursor:pointer;color:#3B4B5B}
@@ -638,6 +645,59 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .msg-menu .mm-sub{border-top:1px solid #EFF1F4;margin-top:4px;padding-top:6px;display:flex;flex-wrap:wrap;gap:5px}
 .msg-menu .mm-sub span{font-size:10.5px;padding:5px 7px;border-radius:7px;background:#F2F6FA;color:#667586;cursor:pointer}
 .msg-menu .mm-sub span.on{background:rgba(214,155,44,.18);color:#A87C2F;font-weight:700}
+
+/* ===== 消息页重做：常联系头像 + 互动消息综合页 + 会话聊天框 ===== */
+.contact-row{display:flex;gap:13px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.contact-row::-webkit-scrollbar{display:none}
+.ct{flex:none;width:54px;text-align:center;font-size:10px;color:#6B7B8B;cursor:pointer}
+.ct-ava{display:block;width:50px;height:50px;border-radius:50%;object-fit:cover;margin:0 auto 5px;border:2.5px solid #4FC98A;box-shadow:0 3px 10px rgba(0,0,0,.1);background:linear-gradient(145deg,#8FB4F6,#5C86DF);color:#fff;font-size:17px;font-weight:700;line-height:45px}
+.ct:nth-child(3) .ct-ava,.ct:nth-child(5) .ct-ava{border-color:#7BC8F6}
+.ia-entries{display:flex;justify-content:space-around;gap:8px;margin:6px 0 16px}
+.ia-entry{flex:1;text-align:center;font-size:11.5px;color:#4A5866;cursor:pointer}
+.ia-ico{display:block;width:54px;height:54px;border-radius:18px;margin:0 auto 6px;display:grid;place-items:center;font-size:25px;color:#fff;font-style:normal}
+.ia-ico.heart{background:linear-gradient(145deg,#FFA2B5,#F5406E)}
+.ia-ico.user{background:linear-gradient(145deg,#8FB4F6,#4A7BD6)}
+.ia-ico.chat{background:linear-gradient(145deg,#8FE0C0,#38B79E)}
+.ia-item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(120,140,160,.1);cursor:pointer}
+.ia-ava{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;background:linear-gradient(145deg,#8FB4F6,#5C86DF)}
+.ia-item .col{flex:1;min-width:0}
+.ia-item b{font-size:12.5px;color:#2A2A2A;font-weight:650}
+.ia-item em{font-style:normal;font-size:9px;color:#9AA5AF;background:#F0F3F6;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:400}
+.ia-item .sub{font-size:11px;color:#8A98A6;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ia-heart{color:#F5406E;font-size:16px;flex:none}
+.ia-thumb{width:38px;height:38px;border-radius:7px;flex:none;background:linear-gradient(145deg,#C9D6E4,#8FA5BD)}
+.ia-empty{text-align:center;color:#B4BDC6;font-size:12px;padding:48px 0}
+.ia-empty .face{font-size:44px;display:block;margin-bottom:10px;opacity:.55}
+/* 主页占位 */
+.pf-hero{text-align:center;padding:18px 0 16px;border-bottom:1px solid rgba(120,140,160,.1)}
+.pf-ava{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;color:#fff;font-size:28px;font-weight:700;background:linear-gradient(145deg,#8FB4F6,#5C86DF);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pf-hero h2{font-size:17px;margin:0 0 4px}
+.pf-hero .sub{font-size:11.5px;color:#8A98A6}
+.pf-tags{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.pf-tags span{font-size:10.5px;color:#1688C4;background:rgba(0,154,231,.12);border-radius:99px;padding:4px 9px}
+.pf-btns{display:flex;gap:8px;justify-content:center}
+.pf-btns .btn{flex:none;padding:8px 18px;font-size:12.5px}
+.pf-card{background:rgba(255,255,255,.6);border-radius:15px;padding:13px 14px;margin-top:14px;font-size:12.5px;line-height:1.8;color:#5A6B7B}
+/* 会话聊天框（参考真机：对方AI自动回复 + 进展 + AI徽标气泡） */
+.pc-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.pc-ava{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(145deg,#8FB4F6,#5C86DF);border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.pc-ava.ai{background:linear-gradient(145deg,#B6A8F2,#7C6BD6);font-size:10px}
+.pc-bar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 6px}
+.pc-auto{display:inline-flex;align-items:center;gap:6px;background:rgba(91,200,240,.2);color:#2F7CF6;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:650;cursor:pointer}
+.pc-auto i{width:26px;height:15px;border-radius:99px;background:#4FC98A;position:relative;display:block}
+.pc-auto i:after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.pc-prog{background:rgba(255,255,255,.75);border-radius:99px;padding:5px 10px;font-size:11px;color:#4A7BD6;font-weight:650;cursor:pointer}
+.pc-ts{text-align:center;font-size:11px;color:#98A5B2;margin:10px 0 14px}
+.pc-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
+.pc-row.me{flex-direction:row-reverse}
+.pc-bubbles{max-width:78%}
+.pc-badge{display:inline-block;font-size:9.5px;color:#7C6BD6;background:rgba(124,107,214,.12);border-radius:4px;padding:1px 5px;margin:0 0 3px 2px}
+.pc-bubble{background:#fff;border-radius:4px 15px 15px 15px;padding:11px 13px;font-size:12.5px;line-height:1.85;color:#333;margin-bottom:6px;box-shadow:0 2px 9px rgba(50,80,120,.06)}
+.pc-bubble.me{background:linear-gradient(145deg,#3FA9F5,#1688D6);color:#fff;border-radius:15px 4px 15px 15px}
+.pc-input{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:10px 12px;margin-top:14px;box-shadow:0 3px 16px rgba(0,0,0,.08)}
+.pc-input .plus{font-size:22px;color:#5A6B7B;cursor:pointer;line-height:1}
+.pc-input .ph{flex:1;font-size:12.5px;color:#9AA5AF}
+.pc-input .ic{font-size:17px;color:#5A6B7B;cursor:pointer}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -829,11 +889,6 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 
         <!-- 分类概览：五项 · 长按 ≡ 调整顺序 -->
         <div class="group">分类概览 <span class="gsub">点按展开 / 长按 ≡ 调整顺序</span></div>
-        <div class="quad-legend">
-          <span class="ql q1"><i></i>重要且紧急</span><span class="ql q2"><i></i>重要不紧急</span>
-          <span class="ql q3"><i></i>不重要但紧急</span><span class="ql q4"><i></i>不重要不紧急</span>
-        </div>
-
         <div class="fold-card" data-fold data-sortable>
           <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico task">☰</span><div class="col"><b>任务档期</b><div class="sub" id="taskFoldSub">与上方日期同步</div></div><span class="chip" data-go="quadrant" style="padding:5px 9px;font-size:11px">四象限 ›</span><span class="fold-arr">›</span></div>
           <div class="fold-body">
@@ -918,13 +973,15 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <textarea class="te-desc" id="teDescText" placeholder="补充议题、参会人、要带的材料…"></textarea>
         <div class="te-subitem"><i></i><span id="teSubText">准备议程与材料</span></div>
         <div class="te-tags"><span class="q1" data-edit-quad>重要且紧急</span><span class="rem" data-edit-remind>🔔 提前 15 分钟提醒</span></div>
-        <div class="te-toolbar"><span>🏷</span><span>☰</span><span>📎</span><span>A</span><span class="grow"></span><span>↶</span><span>↷</span><span>⌄</span></div>
+        <div class="te-toolbar"><span>🏷</span><span>☰</span><span>📎</span><span>A</span><span class="grow"></span><span>↶</span><span>↷</span><span class="te-save" data-tf="saveTaskEdit">完成</span></div>
       </div>
 
       <div class="addsheet" id="editPicker">
         <div class="grab"></div><div class="close" data-tf="closeEditPicker" style="position:absolute;right:18px;top:18px">✕</div>
         <h3>日期与提醒</h3>
         <div class="ep-month" id="epMonth"></div>
+        <div class="tf-rem-label">时间</div>
+        <div style="padding:0 4px 4px"><input id="epTime" type="time" value="09:30" style="width:100%;border:1px solid rgba(0,154,231,.25);background:rgba(255,255,255,.7);border-radius:10px;padding:9px 11px;font-size:14px;color:#37424E;font-family:inherit;outline:0"></div>
         <div class="tf-rem-label">重复</div>
         <div class="ep-chips" id="epRepeat"><span class="on" data-eprepeat="不重复">不重复</span><span data-eprepeat="每天">每天</span><span data-eprepeat="每周">每周</span><span data-eprepeat="每月">每月</span></div>
         <div class="tf-rem-label">提醒方式 · 可多选</div>
@@ -1091,25 +1148,31 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <div class="page" id="home">
       </div>
 
-      <!-- ===== 消息（互动消息 / 小伴 / 真人订单 / 平台消息） ===== -->
+      <!-- ===== 消息：常联系头像 + 互动消息入口 + 平台/AI/真人三栏 ===== -->
       <div class="page" id="messages" style="padding-bottom:110px">
         <div class="chat-top"><h1 style="margin:0">消息</h1><div class="round" data-toast="演示 · 发起会话">＋</div></div>
-        <div class="group">互动消息 <span class="gsub">点击进入聊天 · 长按设置提醒方式</span></div>
-        <div class="msg-item inter-item" data-msg="睡觉脑袋"><div class="mico">↗</div><div class="col"><b>互动消息</b><div class="sub">睡觉脑袋 赞了你的图文 · 还有 3 条新互动</div></div><span class="msg-badge">4</span><span class="mtime">23分钟前</span></div>
-        <div class="msg-item" data-msg="振国"><div class="mico human">振</div><div class="col"><b>振国 <span style="color:#E88A3C">🔥重燃中 1/3</span></b><div class="sub">分享[评论]</div></div><span class="mtime">21:06</span></div>
-        <div class="msg-item" data-msg="姜汁儿"><div class="mico human">姜</div><div class="col"><b>姜汁儿 🔥246</b><div class="sub">[烟火]</div></div><span class="mtime">20:41</span></div>
-        <div class="msg-item" data-msg="冻冻脑子"><div class="mico human">冻</div><div class="col"><b>冻冻脑子 💧243</b><div class="sub">[表情]</div></div><span class="mtime">19:22</span></div>
-        <div class="group">AI 小伴发来的消息</div>
-        <div class="msg-item" data-msg="小伴 · 日程提醒"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 日程提醒</b><div class="sub">周一 14:30「投资项目讨论会」还有 15 分钟开始</div></div><span class="mtime">14:15</span></div>
-        <div class="msg-item" data-msg="小伴 · 每日简报"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 每日简报</b><div class="sub">今天有 3 条与你关注话题有关的内容</div></div><span class="mtime">08:00</span></div>
-        <div class="group">匹配到的真人订单 · 消息</div>
-        <div class="msg-item" data-msg="李然的 AI 小伴"><div class="mico human">李</div><div class="col"><b>李然的 AI 小伴</b><div class="sub">已匹配「行业研究」订单，想和你约个时间对需求</div></div><span class="mtime">11:20</span></div>
-        <div class="msg-item" data-msg="周舟"><div class="mico human">周</div><div class="col"><b>周舟</b><div class="sub">订单已确认：本周复盘材料整理，预算已托管</div></div><span class="mtime">昨天</span></div>
-        <div class="msg-item" data-msg="陈曦的 AI 小伴"><div class="mico human">陈</div><div class="col"><b>陈曦的 AI 小伴</b><div class="sub">发来一份合作意向摘要，等你回复</div></div><span class="mtime">周一</span></div>
-        <div class="group">平台消息</div>
+        <div class="contact-row">
+          <div class="ct" data-go="profile"><span class="ct-ava" style="background:linear-gradient(145deg,#5A5A62,#161823)">限</span>限时日常</div>
+          <div class="ct" data-go="profile"><span class="ct-ava" style="background:linear-gradient(145deg,#8FD6F0,#4AA8D8)">32</span>32 ❄</div>
+          <div class="ct" data-go="profile"><span class="ct-ava" style="background:linear-gradient(145deg,#8FE0C0,#38B79E)">空</span>QQ 空间</div>
+          <div class="ct" data-go="profile"><span class="ct-ava" style="background:linear-gradient(145deg,#F6C177,#E89B4C)">溜</span>溜肉段 yu</div>
+          <div class="ct" data-go="profile"><span class="ct-ava" style="background:linear-gradient(145deg,#8FB4F6,#4A7BD6)">网</span>网上怎</div>
+        </div>
+        <div class="msg-item inter-item" data-go="interaction"><div class="mico">↗</div><div class="col"><b>互动消息</b><div class="sub">睡觉脑袋 赞了你的图文 · 还有 3 条新互动</div></div><span class="msg-badge">4</span><span class="mtime">23分钟前</span></div>
+
+        <div class="group">平台消息 <span class="gsub">系统通知与账号服务</span></div>
         <div class="msg-item" data-msg="Today 服务通知"><div class="mico" style="background:linear-gradient(145deg,#7BC8F6,#2F7CF6)">T</div><div class="col"><b>Today 服务通知</b><div class="sub">你的 12 月简报已生成，点击查看本周重点</div></div><span class="mtime">08:05</span></div>
         <div class="msg-item" data-msg="隐私与安全中心"><div class="mico" style="background:linear-gradient(145deg,#7BD5C0,#38B79E)">安全</div><div class="col"><b>隐私与安全中心</b><div class="sub">连接应用权限已更新，可随时在设置中管理</div></div><span class="mtime">12/09</span></div>
         <div class="msg-item" data-msg="订阅与会员"><div class="mico" style="background:linear-gradient(145deg,#F6C177,#E8A33D)">Pro</div><div class="col"><b>订阅与会员</b><div class="sub">12 月订阅已续费，权益保持不变</div></div><span class="mtime">12/01</span></div>
+
+        <div class="group">AI 小伴发来的消息 <span class="gsub">别人的 AI 发来的消息</span></div>
+        <div class="msg-item" data-msg="小伴 · 日程提醒"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 日程提醒</b><div class="sub">周一 14:30「投资项目讨论会」还有 15 分钟开始</div></div><span class="mtime">14:15</span></div>
+        <div class="msg-item" data-msg="小伴 · 每日简报"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 每日简报</b><div class="sub">今天有 3 条与你关注话题有关的内容</div></div><span class="mtime">08:00</span></div>
+
+        <div class="group">匹配过的真人订单消息 <span class="gsub">真实用户发来的消息</span></div>
+        <div class="msg-item" data-msg="李然的 AI 小伴"><div class="mico human">李</div><div class="col"><b>李然的 AI 小伴</b><div class="sub">已匹配「行业研究」订单，想和你约个时间对需求</div></div><span class="mtime">11:20</span></div>
+        <div class="msg-item" data-msg="周舟"><div class="mico human">周</div><div class="col"><b>周舟</b><div class="sub">订单已确认：本周复盘材料整理，预算已托管</div></div><span class="mtime">昨天</span></div>
+        <div class="msg-item" data-msg="陈曦的 AI 小伴"><div class="mico human">陈</div><div class="col"><b>陈曦的 AI 小伴</b><div class="sub">发来一份合作意向摘要，等你回复</div></div><span class="mtime">周一</span></div>
         <div class="msg-menu" id="msgMenu">
           <div data-msgact="设置提醒方式">🔔 设置提醒方式</div>
           <div data-msgact="设为免打扰">🔕 设为免打扰</div>
@@ -1121,7 +1184,48 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         </div>
       </div>
 
-      <!-- ===== 会话历史（搜索入口） ===== -->
+      <!-- 互动消息：综合版（三个入口 + 互动列表） -->
+      <div class="page noTab" id="interaction">
+        <div class="chat-top"><span class="back" data-go="messages">‹</span><span style="font-weight:700;font-size:15px">互动消息</span><span class="gsub" data-go="profile" style="cursor:pointer">新关注我的 ›</span></div>
+        <div class="ia-entries">
+          <div class="ia-entry" data-toast="演示 · 赞和收藏"><span class="ia-ico heart">♥</span>赞和收藏</div>
+          <div class="ia-entry" data-toast="演示 · 新增关注"><span class="ia-ico user">♟</span>新增关注</div>
+          <div class="ia-entry" data-toast="演示 · 评论和@"><span class="ia-ico chat">✆</span>评论和@</div>
+        </div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#F6C177,#E89B4C)">李</span><div class="col"><b>李十八！<em>互相关注</em></b><div class="sub">赞了你的图文 · 14 分钟前</div></div><span class="ia-heart">♥</span><span class="ia-thumb"></span></div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#8FB4F6,#5C86DF)">睡</span><div class="col"><b>睡觉脑袋 <em>粉丝</em></b><div class="sub">赞了你的图文 · 51 分钟前</div></div><span class="ia-heart">♥</span><span class="ia-thumb"></span></div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#5A5A62,#161823)">小</span><div class="col"><b>自己的小世界</b><div class="sub">赞了你的评论：不是，不要说的太直接啊 · 57 分钟前</div></div><span class="ia-heart">♥</span><span class="ia-thumb" style="background:linear-gradient(145deg,#B6A8F2,#7C6BD6)"></span></div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#8FE0C0,#38B79E)">流</span><div class="col"><b>流浪小狗 <em>互相关注</em></b><div class="sub">赞了你的图文 · 58 分钟前</div></div><span class="ia-heart">♥</span><span class="ia-thumb"></span></div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#FFA2B5,#F5406E)">荔</span><div class="col"><b>你叫我怎么荔枝 <em>互相关注</em></b><div class="sub">赞了你推荐的图文 · 昨天 22:09</div></div><span class="ia-heart">♥</span><span class="ia-thumb"></span></div>
+        <div class="ia-item" data-go="profile"><span class="ia-ava" style="background:linear-gradient(145deg,#B6A8F2,#7C6BD6)">ik</span><div class="col"><b>ikkkkun <em>互相关注</em></b><div class="sub">评论了你：这就过圣诞了吗 · 昨天 20:33</div></div><span class="ia-heart">♥</span><span class="ia-thumb"></span></div>
+        <div class="ia-empty"><span class="face">♡</span>暂时没有更多消息</div>
+      </div>
+
+      <!-- 介绍主页（占位，后续细化） -->
+      <div class="page noTab" id="profile">
+        <div class="chat-top"><span class="back" data-go="messages">‹</span><span style="font-weight:700;font-size:15px">介绍主页</span><span class="round" data-toast="演示 · 更多">⋯</span></div>
+        <div class="pf-hero">
+          <span class="pf-ava">陈</span>
+          <h2>陈曦的 AI 小伴</h2>
+          <div class="sub">对方的 AI · 常联系</div>
+          <div class="pf-tags"><span>AI 智能体</span><span>行业研究</span><span>合作意向</span></div>
+          <div class="pf-btns"><button class="btn blue" data-go="peerchat">发消息</button><button class="btn ghost" data-toast="演示 · 已关注">＋ 关注</button></div>
+        </div>
+        <div class="pf-card">这是对方的介绍主页占位。这里会展示对方的简介、关注关系、匹配过的订单与共同话题，点「发消息」即可进入聊天。</div>
+      </div>
+
+      <!-- 会话聊天框（参考真机截图：对方AI自动回复 + 进展 + AI 徽标气泡） -->
+      <div class="page noTab" id="peerchat">
+        <div class="chat-top"><span class="back" data-go="messages">‹</span><span class="pc-title"><span class="pc-ava" id="pcAva">陈</span><span id="pcName">陈曦的 AI 小伴</span></span><span class="round" data-toast="演示 · 更多">⋯</span><span class="round" data-toast="演示 · 资料">◎</span></div>
+        <div class="pc-bar"><span class="pc-auto" data-toast="演示 · 对方AI自动回复已开启"><i></i>对方AI自动回复</span><span class="pc-prog" data-toast="演示 · 查看进展">进展 ▾</span></div>
+        <div class="pc-ts">11 月 13 日 22:22</div>
+        <div class="pc-row"><span class="pc-ava ai">AI</span><div class="pc-bubbles"><span class="pc-badge">AI</span><div class="pc-bubble">看到你在做国民心理情绪和 AI 线上匹配，涵盖小智陪伴科技，这个方向我挺感兴趣；我这边主要做 AI 智能体的轻开发，以及国内大模型的折扣算力。</div><div class="pc-bubble">你现在是产品已经跑起来了、在做验证，还是还在这之前打磨的阶段？</div></div></div>
+        <div class="pc-row me"><div class="pc-bubbles"><div class="pc-bubble me">我这边的内容，可能你会感兴趣。看到你的主页打磨上，你有空的话可以联系我，联系方式在主页。</div></div><span class="pc-ava" id="pcAva2">我</span></div>
+        <div class="pc-row"><span class="pc-ava ai">AI</span><div class="pc-bubbles"><span class="pc-badge">AI</span><div class="pc-bubble">好，你主页上留的微信我看到了，回头我加你。</div><div class="pc-bubble">不过你刚说的「主页打磨」，具体是指想让我看看你的平台主页，还是产品本身？我这边先了解清楚，免得聊偏。</div></div></div>
+        <div class="pc-input"><span class="plus" data-addopen>＋</span><span class="ph">长按可语音转文字</span><span class="ic">🎤</span><span class="ic">☺</span></div>
+      </div>
+
+<!-- ===== 会话历史（搜索入口） ===== -->
       <div class="page noTab" id="history">
         <div class="chat-top"><span class="back" data-go="chat">‹</span><span style="font-size:14px;font-weight:700">会话历史</span><div class="round">⋯</div></div>
         <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg><input id="historySearch" placeholder="搜索关键词…" style="flex:1;border:0;background:transparent;outline:0;font-size:13px;color:#444;font-family:inherit"></div>
@@ -1194,7 +1298,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <div data-page-node-id="PWVuiCJdlCL23UzF8jAyTm" class="sheet" id="sheet">
         <div data-page-node-id="rftZYeD3Fjrq5AzuCnGyH2" class="grab"></div><div data-page-node-id="HiXyt3XIrxKC5QVgwGX0uX" class="close" data-close="">✕</div>
         <div data-page-node-id="cAOEzGsOSdQ0RcgS2nA44S" class="sheet-head"><div data-page-node-id="OhTK6AeFVFrdtTqvRGTjou" class="appico" id="sheetIcon" style="background:linear-gradient(145deg,#F4705E,#D8443C)">📅</div><h3 data-page-node-id="HYtGKfNlJbZi35E3w7SeBw" id="sheetTitle">安卓日历</h3><p data-page-node-id="D5JtpnHsHuofy4qzkpOVqY" id="sheetDesc">查询日程，安排时间</p></div>
-        <div data-page-node-id="o2iRtmJcqAsYYwoAGiCl37" class="note-item"><div data-page-node-id="e90SM04KDi0Zqg0AT66Aq3" class="ni"><svg data-page-node-id="7iRjSdnH84LzRFLmCDQrCJ" viewBox="0 0 24 24"><path data-page-node-id="X8BZI4Mbiofgw8yb7X9pYE" d="m12 3 1.8 4.7L18.5 9l-3.6 3.2 1 5-3.9-2.4L8 17.2l1-5L5.4 9l4.8-1.3L12 3Z"></path></svg></div><div data-page-node-id="QyGaShGW4w1duZtba3DvRH"><b data-page-node-id="B2hoCL82QTYkykan87ydXz">让 Today 更好地帮你</b><p data-page-node-id="HiYlYnbiXsfS7dTnfFVFjw">连接日历后，Today 可以查看手机上的日历与日程，帮你梳理每天的安排，并按你的要求创建、修改日程和设置日程提醒。</p></div></div>
+        <div data-page-node-id="o2iRtmJcqAsYYwoAGiCl37" class="note-item"><div data-page-node-id="e90SM04KDi0Zqg0AT66Aq3" class="ni"><svg data-page-node-id="7iRjSdnH84LzRFLmCDQrCJ" viewBox="0 0 24 24"><path data-page-node-id="X8BZI4Mbiofgw8yb7X9pYE" d="m12 3 1.8 4.7L18.5 9l-3.6 3.2 1 5-3.9-2.4L8 17.2l1-5L5.4 9l4.8-1.3L12 3Z"></path></svg></div><div data-page-node-id="QyGaShGW4w1duZtba3DvRH"><b data-page-node-id="B2hoCL82QTYkykan87ydXz">让 Today 更好地帮你</b><p id="sheetWhy" data-page-node-id="HiYlYnbiXsfS7dTnfFVFjw">连接日历后，Today 可以查看手机上的日历与日程，帮你梳理每天的安排，并按你的要求创建、修改日程和设置日程提醒。</p></div></div>
         <div data-page-node-id="HUC58XWv3KRMrn1H0ATDDb" class="note-item"><div data-page-node-id="wVKFTAkNsDXIpyENimEbvT" class="ni"><svg data-page-node-id="HIgCJOX5oABTf6QcBtifBi" viewBox="0 0 24 24"><rect data-page-node-id="lWrrmX2jgLrGPp1M3Gg37w" x="5" y="10" width="14" height="11" rx="2"></rect><path data-page-node-id="9hmNp1ocszEdO7XNgt7UfU" d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></div><div data-page-node-id="G7w3sAVtNStuia9sHlgNH1"><b data-page-node-id="AmdvdWkufzUZOL2Kvn3Ff8">数据由你掌控</b><p data-page-node-id="VVNCroxMRVm5xjrcyFZpCM">你的数据已加密，仅供你本人使用，绝不会与他人共享。你可以随时在"设置"中断开连接。</p></div></div>
         <div data-page-node-id="BoLqXJPCBPnxNU1dYD2zF5" class="note-item"><div data-page-node-id="hNv3pboNAZBxbXl8IWW47V" class="ni"><svg data-page-node-id="OrHS8R46bDXsuwFpFTipOD" viewBox="0 0 24 24"><path data-page-node-id="sEy8WLDMAu4DbjQjmSuSXg" d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle data-page-node-id="i3dVmaVPjzA7ilRRtckz1G" cx="12" cy="12" r="2.5"></circle></svg></div><div data-page-node-id="dlEUQAK7WovWL2thVXgnGm"><b data-page-node-id="2ksNRBA1VryzIBsGNIrMDU">需要保持关注</b><p data-page-node-id="zZOzPydIyVP3yrip8z9JXe">AI 可能会出错，请核实重要信息和操作。</p></div></div>
         <div data-page-node-id="ac0smy1Q7FzVMKtQztCrGx" class="sub" style="text-align:center;margin-bottom:14px">想详细了解我们如何使用你的信息，请参阅 <span data-page-node-id="XmVF9fiuMl2tmRkBldkCY9" class="link">《隐私政策》</span>。</div>
@@ -1222,7 +1326,10 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     <button data-page-node-id="EYWALGQTIpkNjq7UuW7PgF" data-go="chat">03 · 聊天</button>
     <button data-page-node-id="FBMtla87Rs2kMMAOXa249x" data-go="today">04 · Today 首页</button>
     <button data-go="home">05 · 首页（空白）</button>
-    <button data-go="messages">06 · 消息（小伴 / 真人订单）</button>
+    <button data-go="messages">06 · 消息（常联系 / 互动 / 平台 / AI / 真人）</button>
+    <button data-go="interaction">06a · 互动消息（综合版）</button>
+    <button data-go="profile">06b · 介绍主页（占位）</button>
+    <button data-go="peerchat">06c · 会话聊天框（对方AI自动回复）</button>
     <button data-page-node-id="M2gDka1Aoo2MqCYXyHDzIq" data-go="xiaozhi">07 · 小伴 / 助理形象</button>
     <button data-go="history">07b · 会话历史（搜索）</button>
 
@@ -1254,20 +1361,20 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   var mainTabs=['chat','today','home','messages','xiaozhi'];
   var inboxPages={chat:'点击输入或按住说话…',xiaozhi:'和小伴说点什么…'};
   var sheets={
-    call:['📞','语音通话','正在呼叫 小伴…（演示）','linear-gradient(145deg,#7BC8F6,#2F7CF6)'],
-    calendar:['📅','安卓日历','查询日程，安排时间','linear-gradient(145deg,#F4705E,#D8443C)'],
-    contacts:['👤','通讯录','找到联系人和联系方式','linear-gradient(145deg,#4FC9AE,#199E84)'],
-    sms:['💬','短信','从短信中找到所需信息','linear-gradient(145deg,#6FD68E,#31AC5A)'],
-    feishu:['🪶','飞书','查找工作资料，安排日程','linear-gradient(145deg,#5BC8F5,#2B7FE0)'],
-    wechat:['💬','微信','聊天记录、朋友圈与联系人','linear-gradient(145deg,#5FD48A,#07C160)'],
-    douyin:['🎵','抖音','收藏、观看记录与兴趣内容','linear-gradient(145deg,#5A5A62,#161823)'],
-    xiaohongshu:['📕','小红书','笔记收藏与种草清单','linear-gradient(145deg,#FF7B8F,#FF2442)'],
-    qq:['🐧','QQ','好友、群聊与文件传输','linear-gradient(145deg,#5AC8FA,#12B7F5)'],
-    weibo:['🌐','微博','热点、关注与转发内容','linear-gradient(145deg,#FFA36B,#E6162D)'],
-    dingtalk:['📌','钉钉','工作消息、审批与考勤','linear-gradient(145deg,#5AA9FF,#1677FF)'],
-    wecom:['🏢','企业微信','组织架构与工作沟通','linear-gradient(145deg,#5BC8A0,#2EAB6A)'],
-    meeting:['📹','腾讯会议','会议日程与历史纪要','linear-gradient(145deg,#7B93FA,#4562F0)'],
-    wps:['📄','WPS Office','文档、表格与云盘文件','linear-gradient(145deg,#5AA9F0,#1E88E5)']
+    call:['📞','语音通话','正在呼叫 小伴…（演示）','linear-gradient(145deg,#7BC8F6,#2F7CF6)','开启语音通话后，Today 可以直接帮你拨给小伴，用语音把想法说出来，我会自动转成文字并记成任务或备忘。'],
+    calendar:['📅','安卓日历','查询日程，安排时间','linear-gradient(145deg,#F4705E,#D8443C)','连接日历后，Today 可以查看手机上的日历与日程，帮你梳理每天的安排，并按你的要求创建、修改日程和设置日程提醒。'],
+    contacts:['👤','通讯录','找到联系人和联系方式','linear-gradient(145deg,#4FC9AE,#199E84)','连接通讯录后，Today 可以读取你的联系人与联系方式，帮你快速找到要联系的人，并把重要关系整理进备忘与提醒。'],
+    sms:['💬','短信','从短信中找到所需信息','linear-gradient(145deg,#6FD68E,#31AC5A)','连接短信后，Today 能从验证码、通知和重要短信里提取关键信息，帮你把待办、日程和备忘自动记下来。'],
+    feishu:['🪶','飞书','查找工作资料，安排日程','linear-gradient(145deg,#5BC8F5,#2B7FE0)','连接飞书后，Today 可以搜索工作资料与日程，帮你汇总项目进展、整理会议要点，并按你的要求跟进任务。'],
+    wechat:['💬','微信','聊天记录、朋友圈与联系人','linear-gradient(145deg,#5FD48A,#07C160)','连接微信后，Today 可以梳理聊天记录、朋友圈与联系人，帮你提取约定和待办，把重要信息沉淀成备忘。'],
+    douyin:['🎵','抖音','收藏、观看记录与兴趣内容','linear-gradient(145deg,#5A5A62,#161823)','连接抖音后，Today 可以了解你的收藏、观看记录与兴趣内容，帮你发现值得关注的话题，并记进备忘或灵感。'],
+    xiaohongshu:['📕','小红书','笔记收藏与种草清单','linear-gradient(145deg,#FF7B8F,#FF2442)','连接小红书后，Today 可以查看你的笔记收藏与种草清单，帮你整理想去、想买、想学的内容，并安排成日程或备忘。'],
+    qq:['🐧','QQ','好友、群聊与文件传输','linear-gradient(145deg,#5AC8FA,#12B7F5)','连接 QQ 后，Today 可以查看好友、群聊与文件传输记录，帮你提取群里的约定和重要文件，转成待办或日程。'],
+    weibo:['🌐','微博','热点、关注与转发内容','linear-gradient(145deg,#FFA36B,#E6162D)','连接微博后，Today 可以关注热点、关注的人与转发内容，帮你筛选感兴趣的话题，整理成每日简报。'],
+    dingtalk:['📌','钉钉','工作消息、审批与考勤','linear-gradient(145deg,#5AA9FF,#1677FF)','连接钉钉后，Today 可以查看工作消息、审批与考勤，帮你梳理待办节点、跟进审批进度，并按时提醒重要事项。'],
+    wecom:['🏢','企业微信','组织架构与工作沟通','linear-gradient(145deg,#5BC8A0,#2EAB6A)','连接企业微信后，Today 可以查看组织架构与工作沟通，帮你快速找到对接的人，并整理工作群里的关键信息。'],
+    meeting:['📹','腾讯会议','会议日程与历史纪要','linear-gradient(145deg,#7B93FA,#4562F0)','连接腾讯会议后，Today 可以查看会议日程与历史纪要，帮你提前准备议题、会后提取待办，并关联到对应日程。'],
+    wps:['📄','WPS Office','文档、表格与云盘文件','linear-gradient(145deg,#5AA9F0,#1E88E5)','连接 WPS 后，Today 可以搜索文档、表格与云盘文件，帮你快速找到需要的资料，并把文件中的事项整理成待办。']
   };
 
   function go(id){
@@ -1371,13 +1478,22 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var a=t.split(':'),n=parseInt(a[0])*60+parseInt(a[1])+30;
     return ('0'+Math.floor(n/60)).slice(-2)+':'+('0'+(n%60)).slice(-2);
   }
+  function quadOf(x){
+    var type=x[3],t=(x[1]||'')+' '+(x[2]||'');
+    if(type==='money'||type==='sleep'||type==='life') return null;
+    if(/讨论会|截止|今天.*前|18:00 前|立即|紧急/.test(t)) return ['q1','重要且紧急'];
+    if(/检查|跟进|回复|扣费|突发/.test(t)) return ['q3','不重要但紧急'];
+    if(/散步|走 20|拉伸|训练|运动|健康/.test(t)) return ['q4','不重要不紧急'];
+    return ['q2','重要不紧急'];
+  }
   var TYPE_LABEL={work:'任务',money:'记账',health:'健康',sleep:'作息',life:'生活'};
   function renderTimeline(){
     var tl=document.getElementById('todayTimeline'); if(!tl) return;
     var plan=planFor(selKey,0), html='';
     plan.forEach(function(x,idx){
       var type=x[3],done=x[4]?1:0;
-      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'" data-tlidx="'+idx+'"><span class="tl-check sq'+(done?' done':'')+'">'+(done?'✓':'')+'</span><span class="tl-time">'+x[0]+'–'+endTime(x[0])+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub"><span class="tl-tag '+type+'">'+(TYPE_LABEL[type]||'任务')+'</span>'+(x[2]||'&nbsp;')+'</div></div></div>';
+      var q=quadOf(x);
+      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'" data-tlidx="'+idx+'"><span class="tl-check sq'+(done?' done':'')+'">'+(done?'✓':'')+'</span><span class="tl-time">'+x[0]+'–'+endTime(x[0])+(q?'<em class="tq '+q[0]+'">'+q[1]+'</em>':'')+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub"><span class="tl-tag '+type+'">'+(TYPE_LABEL[type]||'任务')+'</span>'+(x[2]||'&nbsp;')+(x[5]?'<span class="tl-rem">'+x[5]+'</span>':'')+'</div></div></div>';
     });
     tl.innerHTML=html; tl.classList.remove('tl-fade'); void tl.offsetWidth; tl.classList.add('tl-fade');
     var p=selKey.split('/'),dow=WDN[new Date(2026,parseInt(p[0])-1,parseInt(p[1])).getDay()];
@@ -1412,6 +1528,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     document.getElementById('sheetIcon').style.background=s[3];
     document.getElementById('sheetTitle').textContent=s[1];
     document.getElementById('sheetDesc').textContent=s[2];
+    var why=document.getElementById('sheetWhy'); if(why) why.textContent=s[4]||'';
     mask.classList.add('show'); sheet.classList.add('show');
   }
   function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');['addSheet','taskFlow','editPicker'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.remove('show')});var mm=document.getElementById('msgMenu');if(mm)mm.classList.remove('show')}
@@ -1490,6 +1607,10 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var nm=document.getElementById('teName'),ds=document.getElementById('teDescText'),dt=document.getElementById('teDateText'),sb=document.getElementById('teSubText');
     if(nm)nm.value=x[1];if(ds)ds.value=x[2]||'';if(sb)sb.textContent=x[1];
     var p=key.split('/');if(dt)dt.textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 · '+x[0]+'–'+endTime(x[0])+' · 提前 15 分钟';
+    var et=document.getElementById('epTime');if(et)et.value=x[0];
+    var ways=x[5]?x[5].replace('🔔',''):'应用内提醒';
+    document.querySelectorAll('#epWays span').forEach(function(w){w.classList.toggle('on',ways.indexOf(w.dataset.epway)>=0)});
+    var rm=document.querySelector('#taskEdit .te-tags .rem');if(rm)rm.textContent='🔔 '+(ways||'应用内提醒');
     go('taskEdit');
   }
   function openTaskEditFromText(text){
@@ -1499,10 +1620,16 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     openTaskEdit(TODAY_KEY,arr.findIndex(function(x){return x[1]===text}));
   }
   function saveTaskEdit(){
-    var arr=planFor(editKey||TODAY_KEY,0),x=arr[editIdx>=0?editIdx:0];if(!x)return;
-    var nm=document.getElementById('teName'),ds=document.getElementById('teDescText');
-    if(nm&&nm.value.trim())x[1]=nm.value.trim();if(ds)x[2]=ds.value.trim();
-    renderToday();go('today');toast('已保存 · 任务与档期已同步');
+    var key=editKey||TODAY_KEY,arr=planFor(key,0),x=arr[editIdx>=0?editIdx:0];if(!x)return;
+    var nm=document.getElementById('teName'),ds=document.getElementById('teDescText'),et=document.getElementById('epTime');
+    if(nm&&nm.value.trim())x[1]=nm.value.trim();
+    if(ds)x[2]=ds.value.trim();
+    if(et&&et.value)x[0]=et.value;
+    var ways=[];document.querySelectorAll('#epWays .on').forEach(function(w){ways.push(w.dataset.epway)});
+    x[5]=ways.length?('🔔'+ways.join('/')):'';
+    arr.sort(function(a,b){return a[0].localeCompare(b[0])});
+    planCache[key]=arr;editIdx=arr.indexOf(x);
+    renderToday();go('today');toast('已保存 · 档期按时间重新排好');
   }
   function renderEpMonth(){
     var wrap=document.getElementById('epMonth');if(!wrap)return;
@@ -1583,6 +1710,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       if(a==='close'){closeSheet();return}
       if(a==='text'||a==='voice'){renderTaskFlow(a);return}
       if(a==='recognize'||a==='voiceDone'||a==='create'){tfCreate();return}
+      if(a==='saveTaskEdit'){saveTaskEdit();return}
       if(a==='closeEditPicker'||a==='saveEditPicker'){closeSheet();return}
     }
     var qd=e.target.closest('[data-tfquad]'); if(qd){tfState.quad=qd.dataset.tfquad;document.querySelectorAll('[data-tfquad]').forEach(function(x){x.classList.toggle('on',x.dataset.tfquad===tfState.quad)});return}
@@ -1600,8 +1728,8 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var epr=e.target.closest('[data-eprepeat]'); if(epr){document.querySelectorAll('[data-eprepeat]').forEach(function(x){x.classList.toggle('on',x===epr)});return}
     var epw=e.target.closest('[data-epway]'); if(epw){epw.classList.toggle('on');return}
     var edp=e.target.closest('[data-edit-picker]'); if(edp){openEditPicker();return}
-    var esv=e.target.closest('[data-tf="saveEditPicker"]'); if(esv){closeSheet();var ways=[];document.querySelectorAll('#epWays .on').forEach(function(x){ways.push(x.dataset.epway)});toast('已保存 · '+(ways.join(' / ')||'无提醒'));return}
-    var mi=e.target.closest('[data-msg]'); if(mi){hideMsgMenu();go('chat');return}
+    var esv=e.target.closest('[data-tf="saveEditPicker"]'); if(esv){var arr=planFor(editKey||TODAY_KEY,0),x=arr[editIdx>=0?editIdx:0],et=document.getElementById('epTime');if(x&&et&&et.value){x[0]=et.value;var dt=document.getElementById('teDateText'),pp=(editKey||TODAY_KEY).split('/');if(dt)dt.textContent=parseInt(pp[0])+'月'+parseInt(pp[1])+'日 · '+x[0]+'–'+endTime(x[0])+' · 提前 15 分钟'}var ways=[];document.querySelectorAll('#epWays .on').forEach(function(w){ways.push(w.dataset.epway)});if(x)x[5]=ways.length?('🔔'+ways.join('/')):'';closeSheet();toast('日期与提醒已更新 · 记得点完成');return}
+    var mi=e.target.closest('[data-msg]'); if(mi){hideMsgMenu();var nm=mi.dataset.msg;var nn=document.getElementById('pcName'),av=document.getElementById('pcAva');if(nn)nn.textContent=nm;if(av)av.textContent=(nm||'对').slice(0,1);go('peerchat');return}
     var mw=e.target.closest('[data-msgway]'); if(mw){mw.classList.toggle('on');return}
     var ma=e.target.closest('[data-msgact]'); if(ma){hideMsgMenu();toast('演示 · '+ma.dataset.msgact);return}
     var tt=e.target.closest('[data-toast]'); if(tt){toast(tt.dataset.toast);return}
