@@ -305,17 +305,25 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 #ob-know.show .kr-anim:nth-child(7){animation-delay:.62s}
 @keyframes krIn{to{opacity:1;transform:none}}
 
-/* 感谢页：三色砖瓦先出现，0.5s 后文字渐显 */
-.thanks-bricks{display:flex;align-items:flex-end;justify-content:center;gap:9px;height:80px;margin:96px auto 34px}
-.thanks-bricks i{display:block;width:28px;height:var(--h);background:var(--c);border-radius:7px 7px 3px 3px;opacity:0;transform:scaleY(0);transform-origin:bottom;box-shadow:0 4px 10px rgba(0,0,0,.06)}
-#ob-thanks.show .thanks-bricks i{animation:brickUp .35s cubic-bezier(.2,.8,.3,1) forwards}
-#ob-thanks.show .thanks-bricks i:nth-child(1){animation-delay:.04s}
-#ob-thanks.show .thanks-bricks i:nth-child(2){animation-delay:.10s}
-#ob-thanks.show .thanks-bricks i:nth-child(3){animation-delay:.16s}
-@keyframes brickUp{to{opacity:1;transform:scaleY(1)}}
-.thanks-reveal{opacity:0;transform:translateY(10px)}
-#ob-thanks.show .thanks-reveal{animation:thanksIn .55s ease .5s forwards}
-@keyframes thanksIn{to{opacity:1;transform:none}}
+
+/* 感谢页：深色研究卡片 + 逐段浮现 + 关键词点亮（参考视频节奏） */
+.thanks-card{background:linear-gradient(160deg,#151922 0%,#1e2532 58%,#151922 100%);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px 20px 30px;margin:42px 0 0;box-shadow:0 14px 32px rgba(10,18,32,.22)}
+.th-title{text-align:center;font-size:20px;font-weight:700;color:#F2F6FA;margin-bottom:24px;letter-spacing:1px;line-height:1.5}
+.th-line{font-size:13.5px;line-height:2.05;color:#C7D2DE;margin-bottom:17px;opacity:0;transform:translateY(12px);filter:blur(5px)}
+.th-line em{font-style:normal;color:#7FD8C4;font-weight:600}
+.th-kw{font-weight:700;opacity:.28}
+#ob-thanks.show .th-anim{animation:thIn .9s cubic-bezier(.22,.8,.3,1) forwards}
+#ob-thanks.show .th-anim:nth-child(1){animation-delay:.1s}
+#ob-thanks.show .th-anim:nth-child(2){animation-delay:.8s}
+#ob-thanks.show .th-anim:nth-child(3){animation-delay:1.6s}
+#ob-thanks.show .th-anim:nth-child(4){animation-delay:2.4s}
+@keyframes thIn{to{opacity:1;transform:none;filter:blur(0)}}
+#ob-thanks.show .th-green{animation:thGreen .8s ease 1.05s forwards}
+#ob-thanks.show .th-yellow{animation:thYellow .8s ease 1.22s forwards}
+#ob-thanks.show .th-red{animation:thRed .8s ease 1.39s forwards}
+@keyframes thGreen{to{opacity:1;color:#A3B8A5;text-shadow:0 0 14px rgba(163,184,165,.45)}}
+@keyframes thYellow{to{opacity:1;color:#DBCBA4;text-shadow:0 0 14px rgba(219,203,164,.45)}}
+@keyframes thRed{to{opacity:1;color:#C6A0A0;text-shadow:0 0 14px rgba(198,160,160,.45)}}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -387,10 +395,11 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <div class="page noTab" id="ob-thanks">
         <div class="onboard-top"><div class="back" data-go="ob-know">‹</div><div class="progress"><i style="width:100%"></i></div></div>
         <div class="dots"><i class="on"></i><i class="on"></i></div>
-        <div class="thanks-bricks"><i style="--c:#A3B8A5;--h:36px"></i><i style="--c:#DBCBA4;--h:56px"></i><i style="--c:#C6A0A0;--h:76px"></i></div>
-        <div class="thanks-reveal">
-          <h1 style="text-align:center;font-size:24px;font-weight:700;margin:0 0 14px">谢谢你的信任</h1>
-          <div class="ob-end-sub">每一次的「聊天、定任务、匹配下单」，你都在为人类在情绪数据与 AI 的研究添砖加瓦。<br>你提供的每一块砖瓦，正在建起无数栋高楼大厦。感谢有你同行。<br><br>你的隐私与安全，是我们最重要的事情。一切都由你掌控，你可以随时永久删除自己的数据。</div>
+        <div class="thanks-card">
+          <div class="th-title th-anim">「 谢谢你的信任 」</div>
+          <div class="th-line th-anim">每一次的<span class="th-kw th-green">聊天</span>、<span class="th-kw th-yellow">定任务</span>、<span class="th-kw th-red">匹配下单</span>，你都在为人类在情绪数据与 AI 的研究添砖加瓦。</div>
+          <div class="th-line th-anim">你提供的每一块砖瓦，正在建起无数栋高楼大厦。<em>感谢有你同行。</em></div>
+          <div class="th-line th-anim">你的隐私与安全，是我们最重要的事情。一切都由你掌控，你可以随时永久删除自己的数据。</div>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="today">继续</button></div>
       </div>
