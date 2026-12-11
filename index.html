@@ -363,9 +363,9 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .prefbar{background:rgba(255,255,255,.45);border-radius:14px;padding:10px 12px;font-size:11.5px;color:#6B7B8B;margin-bottom:14px;line-height:1.6}
 .gsub{font-size:11px;color:#A0A0A0;font-weight:400;margin-left:5px}
 .timeline{position:relative;padding:2px 0 4px}
-.timeline:before{content:"";position:absolute;left:63px;top:16px;bottom:22px;width:1px;background:rgba(0,154,231,.18)}
-.tl-item{display:flex;align-items:center;gap:10px;position:relative;padding:11px 12px 11px 10px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);border-radius:15px;margin-bottom:9px;min-height:58px}
-.tl-time{font-size:12px;color:#6B7B8B;font-weight:700;width:38px;flex:none;font-variant-numeric:tabular-nums}
+.timeline:before{content:"";position:absolute;left:118px;top:16px;bottom:22px;width:1px;background:rgba(0,154,231,.18)}
+.tl-item{display:flex;align-items:center;gap:8px;position:relative;padding:11px 12px 11px 10px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);border-radius:15px;margin-bottom:9px;min-height:58px}
+.tl-time{font-size:11.5px;color:#6B7B8B;font-weight:700;width:84px;flex:none;font-variant-numeric:tabular-nums}
 .tl-dot{width:13px;height:13px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--blue);flex:none;z-index:1}
 .tl-dot.money{background:#E8A33D;box-shadow:0 0 0 1.5px #E8A33D}
 .tl-dot.health{background:#4FC9AE;box-shadow:0 0 0 1.5px #4FC9AE}
@@ -375,7 +375,13 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .tl-body b{font-size:13px;color:#2B2B2B;font-weight:650;display:block}
 .tl-sub{font-size:11px;color:#9A9A9A;margin-top:3px}
 .tl-check{width:26px;height:26px;border-radius:50%;border:1.5px solid #C9D2DB;display:grid;place-items:center;color:transparent;font-size:13px;cursor:pointer;flex:none}
+.tl-check.sq{width:21px;height:21px;border-radius:6px;font-size:12px}
 .tl-check.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.tl-tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:6px;margin-right:6px;background:rgba(0,154,231,.12);color:#1688C4;font-weight:650}
+.tl-tag.money{background:rgba(232,163,61,.16);color:#A8741F}
+.tl-tag.health{background:rgba(79,201,174,.16);color:#248A73}
+.tl-tag.sleep{background:rgba(138,123,200,.16);color:#6A5BA5}
+.tl-tag.life{background:rgba(154,168,182,.18);color:#637487}
 .tl-item.done .tl-body b{color:#9AA5AF;text-decoration:line-through}
 .tl-item.done .tl-sub{color:#B8C0C8}
 .fold-card{background:var(--card);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.6);border-radius:18px;margin-bottom:11px;overflow:hidden;box-shadow:0 4px 16px rgba(50,80,120,.06)}
@@ -421,9 +427,107 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .schedule-head{display:flex;align-items:baseline;justify-content:space-between;padding:9px 9px 6px;border-top:1px solid rgba(0,0,0,.05);margin-top:4px}
 .schedule-head>span:first-child{font-size:13px;font-weight:650;color:#5A6B7B}
 .daypanel .timeline{padding:0 5px 6px}
-.daypanel .timeline:before{left:58px}
+.daypanel .timeline:before{left:118px}
 .tl-fade{animation:tlFade .28s ease}
 @keyframes tlFade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 月历展开 / 日期头 */
+.panel-head{display:flex;align-items:center;gap:8px;padding:9px 10px 3px}
+.panel-head b{font-size:15px;color:#2B3A4A}
+.panel-head .cal-toggle{margin-left:auto;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.72);display:grid;place-items:center;cursor:pointer;font-size:15px}
+.daypanel.expanded .weekbar{display:none}
+.daypanel.expanded .monthgrid{display:grid}
+.monthgrid{display:none;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px 5px 8px}
+.monthgrid .mh{text-align:center;font-size:10px;color:#9AA8B6;padding:3px 0}
+.monthgrid .mday{text-align:center;padding:5px 0 4px;cursor:pointer;border-radius:12px;min-height:42px}
+.monthgrid .mday em{font-style:normal;font-size:13.5px;color:#3B4B5B;display:block;width:27px;height:27px;line-height:27px;margin:0 auto;border-radius:50%}
+.monthgrid .mday small{font-size:9px;color:#A5AFB9;display:block;margin-top:1px}
+.monthgrid .mday .mdots{display:flex;gap:2px;justify-content:center;height:4px;margin-top:2px}
+.monthgrid .mday .mdots i{width:4px;height:4px;border-radius:50%;display:block}
+.monthgrid .mday.istoday em{border:1.5px solid var(--blue)}
+.monthgrid .mday.on em{background:var(--blue);color:#fff;box-shadow:0 3px 9px rgba(0,154,231,.35)}
+.monthgrid .mday.on small{color:#4A9BC8}
+/* 右下角任务加号：点按文字 / 长按语音 */
+.td-fab{position:absolute;right:18px;bottom:96px;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;font-size:32px;font-weight:300;line-height:1;display:none;place-items:center;z-index:66;cursor:pointer;box-shadow:0 8px 22px rgba(0,154,231,.42),inset 0 1px 0 rgba(255,255,255,.3);user-select:none}
+.td-fab.show{display:grid}
+.td-fab:active{transform:scale(.94)}
+/* 简报实例 */
+.brief-detail{display:none;margin-top:11px;padding:11px 12px;background:rgba(255,255,255,.7);border-radius:13px;font-size:12px;line-height:1.75;color:#3C4B5A}
+.brief-card.open .brief-detail{display:block;animation:tlFade .3s ease}
+.brief-detail p{margin:0 0 7px}
+.brief-detail b{color:#1F3550}
+.brief-detail .ask{display:block;width:100%;border:0;border-radius:10px;background:var(--blue);color:#fff;padding:9px;font-size:12px;font-weight:650;cursor:pointer;margin-top:4px}
+/* 任务创建流程弹层 */
+.taskflow h3{font-size:17px}
+.taskflow .tf-sub{font-size:12px;color:#8A8A8A;margin:-4px 0 14px}
+.tf-row{display:flex;align-items:center;gap:12px;padding:13px 12px;background:#F5F8FB;border-radius:14px;margin-bottom:9px;cursor:pointer}
+.tf-row .ti{width:32px;height:32px;border-radius:10px;background:rgba(0,154,231,.12);color:var(--blue);display:grid;place-items:center;font-size:16px;flex:none}
+.tf-row b{font-size:14px;color:#2B2B2B}
+.tf-row small{display:block;font-size:11px;color:#9A9A9A;margin-top:3px}
+.tf-input{width:100%;min-height:86px;resize:none;border:1px solid #E3E9F0;border-radius:13px;padding:12px;font-size:13.5px;line-height:1.7;font-family:inherit;outline:none;color:#333;background:#F8FAFC}
+.tf-input:focus{border-color:var(--blue)}
+.tf-chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tf-chips .chip{background:#F1F5F9;border-color:#E5EAF0;font-size:11.5px;padding:6px 10px}
+.tf-wave{height:64px;display:flex;align-items:center;justify-content:center;gap:4px;margin:14px 0}
+.tf-wave i{width:5px;border-radius:99px;background:var(--blue);opacity:.75;animation:wave 1s ease-in-out infinite alternate}
+.tf-wave i:nth-child(1){height:18px;animation-delay:0s}.tf-wave i:nth-child(2){height:38px;animation-delay:.1s}.tf-wave i:nth-child(3){height:26px;animation-delay:.2s}.tf-wave i:nth-child(4){height:52px;animation-delay:.3s}.tf-wave i:nth-child(5){height:30px;animation-delay:.4s}.tf-wave i:nth-child(6){height:44px;animation-delay:.5s}.tf-wave i:nth-child(7){height:22px;animation-delay:.6s}
+@keyframes wave{to{height:12px;opacity:.45}}
+.tf-recognized{background:#F2F7FB;border-radius:13px;padding:12px;font-size:12px;line-height:1.75;color:#4A5B6A;margin-bottom:12px}
+.tf-recognized b{color:#1E7FB4}
+.tf-tabs{display:flex;gap:18px;border-bottom:1px solid #ECEFF3;margin-bottom:12px}
+.tf-tabs span{padding:6px 2px 9px;font-size:13px;color:#9AA5AF;cursor:pointer}
+.tf-tabs span.on{color:var(--blue);font-weight:700;border-bottom:2px solid var(--blue)}
+.tf-field{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#F6F8FB;border-radius:12px;margin-bottom:8px;font-size:13px;color:#415164}
+.tf-field input{border:0;background:transparent;text-align:right;font-size:13px;color:var(--blue);font-family:inherit;outline:none;width:135px}
+.tf-quad{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.tf-quad span{font-size:11.5px;text-align:center;padding:9px 4px;border-radius:10px;background:#F3F6F9;color:#667586;cursor:pointer;border:1px solid transparent}
+.tf-quad span.on{font-weight:700;border-color:currentColor;background:rgba(255,255,255,.9)}
+.tf-quad .q1.on{color:#D95353}.tf-quad .q2.on{color:#D69B2C}.tf-quad .q3.on{color:#4A7BD6}.tf-quad .q4.on{color:#2FA57F}
+.tf-primary{width:100%;border:0;border-radius:14px;background:#F59A23;color:#fff;padding:14px;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px}
+/* 四象限 */
+.quad-page{padding-bottom:104px}
+.quad-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quad-card{background:var(--card);border:1px solid rgba(255,255,255,.65);border-radius:18px;padding:12px;min-height:240px;box-shadow:0 4px 14px rgba(50,80,120,.06)}
+.quad-card h4{font-size:12px;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.quad-card h4 i{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:9px;color:#fff}
+.qc1 h4{color:#C95454}.qc1 h4 i{background:#D95353}
+.qc2 h4{color:#A87C2F}.qc2 h4 i{background:#D69B2C}
+.qc3 h4{color:#5274B8}.qc3 h4 i{background:#4A7BD6}
+.qc4 h4{color:#3C8E74}.qc4 h4 i{background:#2FA57F}
+.quad-card .qt{font-size:11.5px;color:#4A5866;line-height:1.5;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;gap:6px}
+.quad-card .qt:last-child{border-bottom:0}
+.quad-card .qt span{width:14px;height:14px;border:1.3px solid #C3CDD7;border-radius:4px;flex:none;font-size:9px;display:grid;place-items:center;color:transparent;cursor:pointer}
+.quad-card .qt span.done{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 记账详情 */
+.fin-page{padding:16px 18px 120px;background:linear-gradient(180deg,#E9EDFA 0%,#F3F4F9 32%,#F6F7FA 100%)}
+.fin-top{display:flex;align-items:center;justify-content:space-between;padding:2px 0 12px}
+.fin-head{font-size:21px;font-weight:750;color:#222}
+.fin-head span{font-size:14px;margin-left:4px}
+.fin-hero{display:flex;justify-content:space-between;align-items:flex-start}
+.fin-hero .amt{font-size:39px;font-weight:800;letter-spacing:-1px;color:#222;margin:8px 0 4px}
+.fin-hero .meta{font-size:12px;color:#7A8494}
+.fin-tools{display:flex;gap:8px;align-items:center}
+.fin-tools .fcoin{width:35px;height:35px;border-radius:50%;background:linear-gradient(145deg,#7B6FE8,#5A4FC0);display:grid;place-items:center;font-size:17px;box-shadow:0 3px 9px rgba(90,79,192,.3)}
+.fin-tools .fcal{width:35px;height:35px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.fin-budget{margin-top:12px;background:rgba(255,255,255,.72);border-radius:12px;padding:11px 12px;font-size:12px;color:#8A94A2;display:flex;align-items:center;gap:10px}
+.fin-budget .bar{flex:1;height:6px;border-radius:99px;background:#E4E7F2;overflow:hidden}
+.fin-budget .bar i{display:block;height:100%;width:0;background:#C9CFE6}
+.fin-auto{margin-top:14px;background:linear-gradient(120deg,#E9E7FB,#F4F2FD);border-radius:16px;padding:13px}
+.fin-auto b{font-size:14px;color:#3A3557}
+.fin-auto .row{margin-top:9px;background:rgba(255,255,255,.8);border-radius:11px;padding:9px 10px;font-size:11.5px;color:#6B6780}
+.fin-auto .go{background:#6C62DF;color:#fff;border:0;border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:700;cursor:pointer;flex:none}
+.fin-day{background:#fff;border-radius:17px;padding:14px;margin-top:14px;box-shadow:0 4px 16px rgba(50,60,90,.05)}
+.fin-day .dh{display:flex;justify-content:space-between;font-size:12.5px;color:#5E6876;padding-bottom:8px;border-bottom:1px solid #EFF1F4}
+.fin-bill{display:flex;align-items:center;gap:11px;padding:12px 0 4px}
+.fin-bill .fico{width:34px;height:34px;border-radius:50%;background:#F3E7CF;display:grid;place-items:center;font-size:17px;flex:none}
+.fin-bill b{font-size:13.5px;color:#2C2C2C}
+.fin-bill small{display:block;font-size:11px;color:#9AA2AC;margin-top:3px}
+.fin-bill .val{margin-left:auto;font-size:14px;font-weight:700;color:#222}
+.fin-fab{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7B6FE8,#5A4FC0);color:#fff;border-radius:99px;padding:13px 20px;font-size:13.5px;font-weight:650;box-shadow:0 8px 22px rgba(90,79,192,.34);cursor:pointer;z-index:64;white-space:nowrap}
+.fin-fab em{font-style:normal;opacity:.7}
+.fin-tab{position:absolute;left:0;right:0;bottom:0;height:62px;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:space-around;border-top:1px solid #ECEEF2;z-index:62}
+.fin-tab div{font-size:10.5px;color:#8B93A0;text-align:center;cursor:pointer}
+.fin-tab div.on{color:#5A4FC0;font-weight:700}
+.fin-tab div i{display:block;font-size:17px;font-style:normal;margin-bottom:2px}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -564,21 +668,29 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           <div class="td-set" data-go="settings" title="设置">⚙</div>
         </div>
 
-        <!-- 早间简报（参考图5） -->
-        <div class="card brief-card">
-          <div class="row"><span class="brief-ico">☰</span><div class="col"><b>早间简报</b><div class="sub">你的简报已在这里等候，随时可以查看</div></div></div>
-          <div class="brief-btn" data-toast="简报已生成">获取我的最新简报</div>
+        <!-- 早间简报：一句话总结今天 + 明后天准备 + 可追问 -->
+        <div class="card brief-card" id="briefCard">
+          <div class="row"><span class="brief-ico">☰</span><div class="col"><b>早间简报</b><div class="sub" id="briefSub">今天 6 项安排 · 明后天 2 件要提前准备</div></div></div>
+          <div class="brief-btn" data-brief>获取我的简报</div>
+          <div class="brief-detail">
+            <p><b>今天</b>：09:30 投资项目讨论会是唯一硬日程，18:00 前整理好复盘材料；晚上 23:00 前上床——你已经连续 3 天晚睡，今晚是关键。</p>
+            <p><b>明后天</b>：12/12 周六 11:00 健康训练回顾、14:00 订阅扣费检查；12/13 周日先把周一例会的 3 个议题列出来。</p>
+            <p>还有拿不准的？可以直接问小伴，比如“明天下午 2:30 有提醒，和我原来的安排冲突吗？”</p>
+            <button class="ask" data-briefchat>让小伴帮我梳理这段话 →</button>
+          </div>
         </div>
         <div class="prefbar">⚙ 内容偏好设置：结合你的日程、待办和近期关注，梳理今天最重要的事</div>
 
         <!-- 日期条 + 今日档期：切换日期联动时间轴（参考图日历视图） -->
-        <div class="daypanel">
+        <div class="daypanel" id="dayPanel">
+          <div class="panel-head"><b id="monthTitle">12月</b><span class="gsub">点日历展开整月 · 选日期看档期</span><span class="cal-toggle" data-cal-toggle title="展开月历">▦</span></div>
           <div class="weekbar" id="weekBar">
             <span class="wk-prev" data-week="-1">‹</span>
             <div class="weekdays" id="weekDays"></div>
             <span class="wk-next" data-week="1">›</span>
           </div>
-          <div class="schedule-head"><span>今日档期</span><span class="gsub" id="scheduleDate">12月11日 周五 · 点圈勾选完成</span></div>
+          <div class="monthgrid" id="monthGrid"></div>
+          <div class="schedule-head"><span id="scheduleLabel">今日档期</span><span class="gsub" id="scheduleDate">12月11日 周五 · 点方框勾选完成</span></div>
           <div class="timeline" id="todayTimeline"></div>
         </div>
 
@@ -586,7 +698,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <div class="group">分类概览 <span class="gsub">点按展开 / 收起</span></div>
 
         <div class="fold-card" data-fold>
-          <div class="fold-head"><span class="fold-ico money">¥</span><div class="col"><b>财务记账</b><div class="sub">本月支出 ¥2,340 · 月结余 ¥1,660</div></div><span class="fold-arr">›</span></div>
+          <div class="fold-head"><span class="fold-ico money">¥</span><div class="col"><b>财务记账</b><div class="sub">本月支出 ¥2,340 · 月结余 ¥1,660</div></div><span class="fold-arr" data-go="finance" title="进入账本管理">›</span></div>
           <div class="fold-body">
             <div class="fb-stat"><div><em>本月支出</em><b>¥2,340</b></div><div><em>预算 ¥3,000</em><b>已用 78%</b></div></div>
             <div class="fb-bar"><i style="width:78%"></i></div>
@@ -604,7 +716,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         </div>
 
         <div class="fold-card" data-fold>
-          <div class="fold-head"><span class="fold-ico task">☰</span><div class="col"><b>任务档期</b><div class="sub">进行中 2 项 · 为你推荐 4 项</div></div><span class="fold-arr">›</span></div>
+          <div class="fold-head"><span class="fold-ico task">☰</span><div class="col"><b>任务档期</b><div class="sub">进行中 2 项 · 为你推荐 4 项</div></div><span class="chip" data-go="quadrant" style="padding:5px 9px;font-size:11px">四象限 ›</span><span class="fold-arr">›</span></div>
           <div class="fold-body">
             <div class="fb-label">进行中</div>
             <div class="mini-task">每晚早睡提醒与当日回顾 <em>每天 23:30</em></div>
@@ -616,6 +728,49 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
             <div class="mini-task reco">截止事项提前检查 <em>＋</em></div>
           </div>
         </div>
+      </div>
+
+      <!-- ===== 四象限 ===== -->
+      <div class="page quad-page" id="quadrant">
+        <div class="chat-top"><span class="back" data-go="today">‹</span><h1 style="margin:0;font-size:22px">四象限</h1><span class="round" data-toast="演示 · 按重要 / 紧急自动归类">⋯</span></div>
+        <div class="prefbar">按「重要 × 紧急」自动整理：先看红色，再安排黄色；蓝色可委托，绿色有空再做。</div>
+        <div class="quad-grid">
+          <div class="quad-card qc1"><h4><i>I</i>重要且紧急</h4>
+            <div class="qt"><span>□</span>研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论</div>
+            <div class="qt"><span>✓</span>投资项目讨论会材料（12/11 09:30）</div>
+          </div>
+          <div class="quad-card qc2"><h4><i>II</i>重要不紧急</h4>
+            <div class="qt"><span>□</span>把 PPT 做完，同时补齐小程序图片和页面</div>
+            <div class="qt"><span>□</span>下周一例会 3 个议题预整理</div>
+          </div>
+          <div class="quad-card qc3"><h4><i>III</i>不重要但紧急</h4>
+            <div class="qt" style="color:#A6AFB8;justify-content:center;border:0">没有任务</div>
+          </div>
+          <div class="quad-card qc4"><h4><i>IV</i>不重要不紧急</h4>
+            <div class="qt"><span>□</span>游戏陪玩这边落实，以及李哥那边的社交平台</div>
+            <div class="qt"><span>□</span>以后背 200 个以上的单词</div>
+            <div class="qt"><span>□</span>10:30–12:30 小程序开发、写代码 / 联调</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 记账详情 ===== -->
+      <div class="page fin-page" id="finance">
+        <div class="fin-top"><span class="back" data-go="today">‹</span><div class="fin-head">日常账本 <span>▾</span></div><span class="round" data-toast="演示 · 账本设置">⋯</span></div>
+        <div class="fin-hero">
+          <div><div class="meta">12月支出</div><div class="amt">¥28.00</div><div class="meta">总收入 0.00&nbsp;&nbsp;|&nbsp;&nbsp;月结余 -28.00</div></div>
+          <div class="fin-tools"><span class="fcoin">🎭</span><span class="fcal" data-toast="演示 · 按日查看">▦</span></div>
+        </div>
+        <div class="fin-budget"><span>本月预算</span><span class="bar"><i></i></span><span>未设置预算 ✎</span></div>
+        <div class="fin-auto"><b>试一试“自动记账”</b><div class="row"><span class="col">花钱收钱“一键识别”，让记账更便捷</span><button class="go" data-toast="演示 · 开启自动记账">去开启</button></div></div>
+        <div class="fin-day">
+          <div class="dh"><span>12/11 星期五</span><span>支 28.00 | 收 0.00</span></div>
+          <div class="fin-bill"><span class="fico">🥗</span><div class="col"><b>三餐</b><small>21:54 | 晚饭花费 12 元</small></div><span class="val">-12.00</span></div>
+          <div class="fin-bill"><span class="fico">🥗</span><div class="col"><b>三餐</b><small>21:54 | 早饭花费 8 元</small></div><span class="val">-8.00</span></div>
+          <div class="fin-bill"><span class="fico">🥗</span><div class="col"><b>三餐</b><small>00:00 | 早上花费 8 元</small></div><span class="val">-8.00</span></div>
+        </div>
+        <div class="fin-fab" data-toast="演示 · 记一笔">✎ 记一笔 <em>|</em> ⋯</div>
+        <div class="fin-tab"><div class="on"><i>▤</i>账单</div><div><i>◔</i>统计</div><div><i>▥</i>资产</div><div><i>♙</i>我的</div></div>
       </div>
 
       <!-- ===== 任务 ===== -->
@@ -793,6 +948,18 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <!-- ===== 底部输入胶囊（聊天/Today/小伴页显示） ===== -->
       <div data-page-node-id="IW1Ai6o6zOuO4kTwlH3d7y" class="inbox" id="inbox"><span data-page-node-id="5ixkCWDchNvjh6J8JEsdq4" class="p" data-addopen title="添加到对话">＋</span><input data-page-node-id="HvCDJ2tbU9cLKdWIHKPC2q" id="inboxInput" placeholder="点击输入或按住说话…"><span data-page-node-id="JTcHW6DnaU0gLNludYHNVE" class="p" title="语音"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"></path></svg></span><span class="p" title="通话" data-sheet="call"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4.2-2 1.5a12 12 0 0 0 5.3 5.3l1.5-2L20 13.4v3a2.6 2.6 0 0 1-2.8 2.6A15.5 15.5 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3Z"></path></svg></span></div>
 
+      <!-- Today / 四象限：右下角加号（点按文字，长按语音） -->
+      <div class="td-fab" id="taskFab" title="点按文字输入 · 长按语音输入">＋</div>
+
+      <!-- 任务创建流程：选择方式 → 文字/语音 → 识别结果 → 日期象限 -->
+      <div class="addsheet taskflow" id="taskFlow">
+        <div class="grab"></div>
+        <div class="close" data-tf="close" style="position:absolute;right:18px;top:18px">✕</div>
+        <h3 id="tfTitle">添加任务</h3>
+        <div class="tf-sub" id="tfDesc">点按输入一句话，或长按说话，小伴会识别时间和四象限</div>
+        <div id="tfBody"></div>
+      </div>
+
             <!-- 连接器引导固定底栏 -->
       <div class="ob-foot screen-foot" id="onboardFoot"><button class="btn dark" data-go="ob-name">继续</button><div class="ob-note">你的数据会被加密，仅用于服务你，绝不会分享给他人。你可以随时断开连接。</div></div>
 <!-- ===== 底部 Tab ===== -->
@@ -872,6 +1039,8 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     <button data-page-node-id="G9uwjJGiSJhzh4lkPU7bBz" data-go="subscribe">13 · 订阅 Pro</button>
     <button data-page-node-id="sVYaJSNjtFBe21TeJW4Llh" data-go="models">14 · 模型选择</button>
     <button data-page-node-id="WvrAf5InICeyrA5eA17KbS" data-go="login">15 · 登录（APK 推断）</button>
+    <button data-go="quadrant">16 · 四象限（重要 × 紧急）</button>
+    <button data-go="finance">17 · 日常账本管理</button>
 
     <div data-page-node-id="rf7wOxMbuibPrUEkeUDreq" class="hint">视觉取自真机采样：背景 <b data-page-node-id="xiQ3g0jykLbXw1IjTyle6h">#BCD2EB → #EEE3D4</b>，主蓝 <b data-page-node-id="3cFPkuph8tbBZqczThLlCu">#009AE7</b>，深色按钮 <b data-page-node-id="s9M98rXQycQ2ejH7VRukth">#313131</b>。小伴形象取自 APK 角色资源。<br data-page-node-id="RiavofHEtmX9uuJ60bGZdA"><br data-page-node-id="jW1pipa6AQVEC87FR38C0j">私人信息（昵称 zoye 等）为演示占位。</div>
   </aside>
@@ -886,7 +1055,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   var clock=document.getElementById('clock');
 
   var mainTabs=['chat','today','home','messages','xiaozhi'];
-  var inboxPages={chat:'点击输入或按住说话…',today:'管理你的兴趣和优先级…',xiaozhi:'和小伴说点什么…'};
+  var inboxPages={chat:'点击输入或按住说话…',xiaozhi:'和小伴说点什么…'};
   var sheets={
     call:['📞','语音通话','正在呼叫 小伴…（演示）','linear-gradient(145deg,#7BC8F6,#2F7CF6)'],
     calendar:['📅','安卓日历','查询日程，安排时间','linear-gradient(145deg,#F4705E,#D8443C)'],
@@ -914,6 +1083,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var ib=document.getElementById('inbox');
     if(inboxPages[id]){ib.style.display='flex';document.getElementById('inboxInput').placeholder=inboxPages[id]}
     else ib.style.display='none';
+    var fab=document.getElementById('taskFab'); if(fab) fab.classList.toggle('show',id==='today'||id==='quadrant');
     document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===id)});
     document.querySelectorAll('.side button').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
     if(id==='ob-know'){var selImg=document.querySelector('[data-avatar].sel img'),ka=document.getElementById('knowAvatar');if(selImg&&ka)ka.src=selImg.src}
@@ -924,7 +1094,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 
   /* ===== Today 日期条 + 档期联动 ===== */
   var TODAY_KEY='12/11';
-  var selKey=TODAY_KEY, weekOffset=0;
+  var selKey=TODAY_KEY, weekOffset=0, calMonth={y:2026,m:11};
   var WDN=['日','一','二','三','四','五','六'];
   var PTYPE={'work':'#009AE7','money':'#E8A33D','health':'#4FC9AE','sleep':'#8A7BC8','life':'#9AA8B6'};
   var WEEK_PLANS={
@@ -970,23 +1140,47 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       wrap.appendChild(el);
     }
     var m=base.getMonth()+1;
-    document.getElementById('scheduleDate').textContent=m+'月 · 点圈勾选完成';
+    var mt=document.getElementById('monthTitle'); if(mt) mt.textContent=m+'月';
+    document.getElementById('scheduleDate').textContent=m+'月 · 点方框勾选完成';
+    renderMonth();
   }
+  function renderMonth(){
+    var wrap=document.getElementById('monthGrid'); if(!wrap) return;
+    var first=new Date(2026,calMonth.m,1);
+    var start=(first.getDay()+6)%7; /* 周一起始 */
+    wrap.innerHTML='<span class="mh">一</span><span class="mh">二</span><span class="mh">三</span><span class="mh">四</span><span class="mh">五</span><span class="mh">六</span><span class="mh">日</span>';
+    for(var i=0;i<42;i++){
+      var d=new Date(2026,calMonth.m,1-start+i),key=(d.getMonth()+1)+'/'+d.getDate();
+      var plan=planFor(key,d.getDay()),dots='',shown=0;
+      for(var j=0;j<plan.length&&shown<3;j++){var tp=plan[j][3];if(tp==='life')continue;dots+='<i style="background:'+PTYPE[tp]+'"></i>';shown++}
+      var el=document.createElement('div');
+      el.className='mday'+(d.getMonth()!==calMonth.m?' out':'')+(key===selKey?' on':'')+(key===TODAY_KEY?' istoday':'');
+      el.dataset.key=key;
+      el.innerHTML='<em>'+d.getDate()+'</em><small>'+(d.getMonth()!==calMonth.m?'':'')+'</small><div class="mdots">'+dots+'</div>';
+      wrap.appendChild(el);
+    }
+  }
+  function endTime(t){
+    var a=t.split(':'),n=parseInt(a[0])*60+parseInt(a[1])+30;
+    return ('0'+Math.floor(n/60)).slice(-2)+':'+('0'+(n%60)).slice(-2);
+  }
+  var TYPE_LABEL={work:'任务',money:'记账',health:'健康',sleep:'作息',life:'生活'};
   function renderTimeline(){
     var tl=document.getElementById('todayTimeline'); if(!tl) return;
     var plan=planFor(selKey,0), html='';
     plan.forEach(function(x,idx){
       var type=x[3],done=x[4]?1:0;
-      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'"><span class="tl-time">'+x[0]+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub">'+(x[2]||'&nbsp;')+'</div></div><span class="tl-check'+(done?' done':'')+'">'+(done?'✓':'○')+'</span></div>';
+      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'"><span class="tl-check sq'+(done?' done':'')+'">'+(done?'✓':'')+'</span><span class="tl-time">'+x[0]+'–'+endTime(x[0])+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub"><span class="tl-tag '+type+'">'+(TYPE_LABEL[type]||'任务')+'</span>'+(x[2]||'&nbsp;')+'</div></div></div>';
     });
     tl.innerHTML=html; tl.classList.remove('tl-fade'); void tl.offsetWidth; tl.classList.add('tl-fade');
     var p=selKey.split('/'),dow=WDN[new Date(2026,parseInt(p[0])-1,parseInt(p[1])).getDay()];
-    document.getElementById('scheduleDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 点圈勾选完成';
+    document.getElementById('scheduleDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 点方框勾选完成';
+    var sl=document.getElementById('scheduleLabel'); if(sl) sl.textContent=selKey===TODAY_KEY?'今日档期':parseInt(p[1])+'日档期';
     if(selKey===TODAY_KEY) document.getElementById('topDate').textContent='12月11日 周五 · 晚上好';
     else document.getElementById('topDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 预览';
   }
   function renderToday(){renderWeek();renderTimeline()}
-  function switchDay(key){selKey=key;renderWeek();renderTimeline()}
+  function switchDay(key){selKey=key;calMonth.m=parseInt(key.split('/')[0])-1;renderWeek();renderTimeline()}
   function switchWeek(dir){
     var curParts=selKey.split('/');
     var dow=new Date(2026,parseInt(curParts[0])-1,parseInt(curParts[1])).getDay();
@@ -1004,9 +1198,77 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     document.getElementById('sheetDesc').textContent=s[2];
     mask.classList.add('show'); sheet.classList.add('show');
   }
-  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');var as=document.getElementById('addSheet');if(as)as.classList.remove('show')}
+  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');var as=document.getElementById('addSheet');if(as)as.classList.remove('show');var tf=document.getElementById('taskFlow');if(tf)tf.classList.remove('show')}
   function openAdd(){var as=document.getElementById('addSheet');mask.classList.add('show');if(as)as.classList.add('show')}
   function toast(t){var el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1600)}
+
+  /* ===== 加号任务流：点按文字 / 长按语音 / 日期象限 ===== */
+  var tfState={text:'',date:'12/12',time:'15:15',quad:'q1',repeat:'不重复',type:'work'};
+  var tfNames={q1:'重要且紧急',q2:'重要不紧急',q3:'不重要但紧急',q4:'不重要不紧急'};
+  function tfParse(text){
+    var date=text.indexOf('后天')>=0?'12/13':(text.indexOf('明天')>=0?'12/12':TODAY_KEY);
+    var m=text.match(/(\d{1,2})[:：](\d{2})/),hh=0;
+    if(m){hh=parseInt(m[1]);if(/下午|晚上/.test(text)&&hh<12)hh+=12;if(/上午|早上/.test(text)&&hh===12)hh=0}
+    var time=m?('0'+hh).slice(-2)+':'+m[2]:'15:15';
+    var quad=/不重要.*紧急|不紧急.*重要/.test(text)?'q3':(/重要.*不紧急|不紧急.*重要/.test(text)?'q2':(/紧急/.test(text)?'q1':'q4'));
+    if(/不重要不紧急/.test(text))quad='q4';
+    var type=/记账|花费|买|付/.test(text)?'money':(/健康|运动|睡眠|散步/.test(text)?'health':'work');
+    tfState.date=date;tfState.time=time;tfState.quad=quad;tfState.type=type;tfState.text=text;
+  }
+  function openTaskFlow(step){
+    closeSheet();
+    var tf=document.getElementById('taskFlow'); if(!tf)return;
+    mask.classList.add('show');tf.classList.add('show');renderTaskFlow(step||'choose');
+  }
+  function renderTaskFlow(step){
+    var body=document.getElementById('tfBody'),title=document.getElementById('tfTitle'),sub=document.getElementById('tfDesc');
+    if(!body)return;
+    title.textContent=step==='choose'?'添加任务':(step==='text'?'文字输入':(step==='voice'?'语音输入':'确认任务'));
+    sub.textContent=step==='choose'?'一句话就好，时间和象限我来识别':(step==='text'?'说清楚时间、事情和重要性':(step==='voice'?'长按说，松手后自动识别':'检查日期、时间和四象限'));
+    if(step==='choose'){
+      body.innerHTML='<div class="tf-row" data-tf="text"><span class="ti">✎</span><span class="col"><b>文字输入</b><small>例如：明天下午 3 点开会 30 分钟，重要且紧急</small></span></div>'+
+        '<div class="tf-row" data-tf="voice"><span class="ti">🎙</span><span class="col"><b>语音输入</b><small>长按加号直接说，松手自动识别</small></span></div>';
+    }else if(step==='text'){
+      body.innerHTML='<textarea class="tf-input" id="tfText" placeholder="明天下午 2:30 提醒我准备投资项目讨论会，重要且紧急">'+tfState.text+'</textarea>'+
+        '<div class="tf-chips"><span class="chip" data-tfexample="明天下午 3 点看牙，重要且紧急">明天 15:00 看牙</span><span class="chip" data-tfexample="后天 10:00 交周报，重要不紧急">后天 10:00 交周报</span></div>'+
+        '<button class="tf-primary" data-tf="recognize">让小伴识别 →</button>';
+    }else if(step==='voice'){
+      body.innerHTML='<div class="tf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
+        '<div class="tf-recognized">正在听…<br><b>示例语音：</b>明天下午 2:30 提醒我准备投资项目讨论会，30 分钟，重要且紧急</div>'+
+        '<button class="tf-primary" data-tf="voiceDone">用示例继续 →</button>';
+    }else{
+      body.innerHTML='<div class="tf-recognized"><b>已识别：</b>'+tfState.date+'（周'+WDN[new Date(2026,parseInt(tfState.date.split('/')[0])-1,parseInt(tfState.date.split('/')[1])).getDay()]+'） '+tfState.time+'–'+endTime(tfState.time)+' · '+tfNames[tfState.quad]+'</div>'+
+        '<div class="tf-tabs"><span class="on">日期</span><span>时间段</span></div>'+
+        '<div class="tf-field"><span>日期</span><input id="tfDate" value="'+tfState.date+'"></div>'+
+        '<div class="tf-field"><span>时间</span><input id="tfTime" type="time" value="'+tfState.time+'"></div>'+
+        '<div class="tf-field"><span>提醒</span><span style="color:#415164">准时 ⨯</span></div>'+
+        '<div class="tf-field"><span>重复</span><span class="chip" data-tf="repeat" style="padding:4px 9px;font-size:11px">'+tfState.repeat+' ›</span></div>'+
+        '<div class="tf-quad">'+Object.keys(tfNames).map(function(k){return '<span class="'+k+(tfState.quad===k?' on':'')+'" data-tfquad="'+k+'">'+tfNames[k]+'</span>'}).join('')+'</div>'+
+        '<button class="tf-primary" data-tf="create">创建任务</button>';
+    }
+  }
+  function tfCreate(){
+    var di=document.getElementById('tfDate'),ti=document.getElementById('tfTime');
+    if(di&&di.value)tfState.date=di.value; if(ti&&ti.value)tfState.time=ti.value;
+    var arr=planFor(tfState.date,0);
+    arr.push([tfState.time,tfState.text.replace(/明天|后天|今天/g,'').trim()||'新任务',tfNames[tfState.quad]+' · '+tfState.repeat,tfState.type,0]);
+    arr.sort(function(a,b){return a[0].localeCompare(b[0])});
+    closeSheet();
+    if(tfState.date!==selKey){switchDay(tfState.date);toast('已加入 '+tfState.date+' 档期')}else{renderToday();toast('任务已加入今日档期')}
+  }
+  function briefChat(){
+    var chat=document.getElementById('chat'); if(!chat)return;
+    var last=chat.querySelector('.bubble:last-of-type');
+    if(last)last.insertAdjacentHTML('afterend','<div class="bubble me">明天下午 2:30 有提醒，和我原来的安排冲突吗？</div><div class="bubble">不冲突。你明天 11:00 是健康训练回顾、14:00 是订阅扣费检查，2:30 的提醒正好夹在中间；建议把 14:00 的检查提前到 13:30，留出 10 分钟缓冲。要我顺手改掉吗？</div>');
+    go('chat');toast('已把这段追问带入对话');
+  }
+  var fab=document.getElementById('taskFab'),pressT=null,pressedLong=false,lastPointerUp=0;
+  if(fab){
+    fab.addEventListener('pointerdown',function(e){pressedLong=false;pressT=setTimeout(function(){pressedLong=true;openTaskFlow('voice')},560);try{fab.setPointerCapture(e.pointerId)}catch(x){}});
+    fab.addEventListener('pointerup',function(){clearTimeout(pressT);lastPointerUp=Date.now();if(!pressedLong)openTaskFlow('choose')});
+    fab.addEventListener('pointercancel',function(){clearTimeout(pressT)});
+    fab.addEventListener('click',function(){if(Date.now()-lastPointerUp>350)openTaskFlow('choose')});
+  }
 
   var aiIn=document.getElementById('aiNameInput');
   if(aiIn){
@@ -1027,6 +1289,22 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var s=e.target.closest('[data-sheet]'); if(s){openSheet(s.dataset.sheet);return}
     if(e.target.closest('[data-close]')||e.target===mask){closeSheet();return}
     var t=e.target.closest('.tab'); if(t){go(t.dataset.tab);return}
+    var br=e.target.closest('[data-brief]'); if(br){var bc=document.getElementById('briefCard');bc.classList.toggle('open');document.getElementById('briefSub').textContent=bc.classList.contains('open')?'已生成 · 今天重点 + 明后天准备':'今天 6 项安排 · 明后天 2 件要提前准备';return}
+    var bch=e.target.closest('[data-briefchat]'); if(bch){briefChat();return}
+    var ct=e.target.closest('[data-cal-toggle]'); if(ct){var dp=document.getElementById('dayPanel');dp.classList.toggle('expanded');if(dp.classList.contains('expanded'))renderMonth();return}
+    var md=e.target.closest('.mday'); if(md){switchDay(md.dataset.key);document.getElementById('dayPanel').classList.remove('expanded');return}
+    var tf=e.target.closest('[data-tf]'); if(tf){
+      var a=tf.dataset.tf;
+      if(a==='close'){closeSheet();return}
+      if(a==='text'||a==='voice'){renderTaskFlow(a);return}
+      if(a==='recognize'){var el=document.getElementById('tfText');tfParse(el&&el.value.trim()?el.value.trim():'明天下午 2:30 提醒我准备投资项目讨论会，重要且紧急');renderTaskFlow('confirm');return}
+      if(a==='voiceDone'){tfParse('明天下午 2:30 提醒我准备投资项目讨论会，30 分钟，重要且紧急');renderTaskFlow('confirm');return}
+      if(a==='repeat'){var reps=['不重复','每天','每工作日','每周','每月'];tfState.repeat=reps[(reps.indexOf(tfState.repeat)+1)%reps.length];tf.textContent=tfState.repeat+' ›';return}
+      if(a==='create'){tfCreate();return}
+    }
+    var ex=e.target.closest('[data-tfexample]'); if(ex){var ta=document.getElementById('tfText');if(ta)ta.value=ex.dataset.tfexample;return}
+    var qd=e.target.closest('[data-tfquad]'); if(qd){tfState.quad=qd.dataset.tfquad;document.querySelectorAll('[data-tfquad]').forEach(function(x){x.classList.toggle('on',x.dataset.tfquad===tfState.quad)});return}
+    var qb=e.target.closest('.quad-card .qt span'); if(qb){qb.classList.toggle('done');qb.textContent=qb.classList.contains('done')?'✓':'';return}
     var fd=e.target.closest('[data-fold]'); if(fd){fd.classList.toggle('open');return}
     var wd=e.target.closest('.wday'); if(wd){switchDay(wd.dataset.key);return}
     var wk=e.target.closest('[data-week]'); if(wk){switchWeek(parseInt(wk.dataset.week));return}
