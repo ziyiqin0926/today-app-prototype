@@ -72,7 +72,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .dots i.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .ob-title{font-size:25px;font-weight:750;text-align:center;line-height:1.4;margin:0 0 8px}
 .ob-sub{font-size:13.5px;color:#555;text-align:center;margin:0 0 24px}
-.conn-card{background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.75);border-radius:20px;padding:13px 15px;margin-bottom:11px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s;box-shadow:0 3px 14px rgba(40,70,110,.06),0 1px 2px rgba(40,70,110,.04)}
+.conn-card{background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.75);border-radius:20px;padding:12px 15px;margin-bottom:7px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s;box-shadow:0 3px 14px rgba(40,70,110,.06),0 1px 2px rgba(40,70,110,.04)}
 .conn-card:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(40,70,110,.11),0 2px 4px rgba(40,70,110,.05)}
 .conn-card .appico{border-radius:14px;box-shadow:0 3px 9px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.35)}
 .conn-card:active{transform:scale(.985)}
@@ -250,6 +250,22 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .ob-end-sub{text-align:center;font-size:13.5px;color:#5A5A5A;line-height:1.7}
 .ob-end-note{text-align:center;font-size:11.5px;color:#9A9A9A;margin-top:8px}
 .ob-link{display:block;text-align:center;font-size:11px;color:#8A8A8A;margin-top:12px}
+/* 新引导：能力顺序选择 */
+#ob-scenes{padding-bottom:94px}
+.scene-list{margin-top:14px}
+.scene-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);border-radius:15px;padding:10px 12px;margin-bottom:8px;cursor:pointer;transition:.18s}
+.scene-row:active{transform:scale(.985)}
+.scene-row .sico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;flex:none}
+.scene-row .s1{background:linear-gradient(145deg,#7BC8F6,#2F7CF6)}
+.scene-row .s2{background:linear-gradient(145deg,#A88BE8,#7B5FCF)}
+.scene-row .s3{background:linear-gradient(145deg,#F6C177,#E8A33D)}
+.scene-row .s4{background:linear-gradient(145deg,#7BD5C0,#38B79E)}
+.scene-row .s5{background:linear-gradient(145deg,#7BC8F6,#4A7BD6)}
+.scene-row b{display:block;font-size:13.5px;color:#2B2B2B}
+.scene-row small{display:block;font-size:11px;color:#8A8A8A;margin-top:3px}
+.scene-row .scheck{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.4px solid #C9D2DB;display:grid;place-items:center;font-size:11px;color:transparent;flex:none}
+.scene-row.on .scheck{background:var(--blue);border-color:var(--blue);color:#fff}
+.scene-row.on{background:rgba(255,255,255,.86);box-shadow:0 3px 12px rgba(40,70,110,.07)}
 /* 了解确认页可视化 */
 .know-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .know-avatar{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:28px;box-shadow:0 3px 10px rgba(0,0,0,.06);flex:none}
@@ -434,11 +450,19 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .panel-head{display:flex;align-items:center;gap:8px;padding:9px 10px 3px}
 .panel-head b{font-size:15px;color:#2B3A4A}
 .panel-head .cal-toggle{margin-left:auto;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.72);display:grid;place-items:center;cursor:pointer;font-size:15px}
+.panel-head .m-nav{width:26px;text-align:center;font-size:19px;color:#9AA8B6;cursor:pointer}
+.panel-head #monthTitle{cursor:pointer}
 .daypanel.expanded .weekbar{display:none}
 .daypanel.expanded .monthgrid{display:grid}
+.daypanel.picking .weekbar,.daypanel.picking .monthgrid{display:none}
+.month-picker{display:none;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 9px 10px}
+.daypanel.picking .month-picker{display:grid}
+.month-picker span{text-align:center;padding:8px 0;border-radius:10px;background:#F2F6FA;font-size:12px;color:#5A6B7B;cursor:pointer}
+.month-picker span.on{background:var(--blue);color:#fff;font-weight:700}
 .monthgrid{display:none;grid-template-columns:repeat(7,1fr);gap:2px;padding:4px 5px 8px}
 .monthgrid .mh{text-align:center;font-size:10px;color:#9AA8B6;padding:3px 0}
 .monthgrid .mday{text-align:center;padding:5px 0 4px;cursor:pointer;border-radius:12px;min-height:42px}
+.monthgrid .mday.blank{pointer-events:none;background:transparent}
 .monthgrid .mday em{font-style:normal;font-size:13.5px;color:#3B4B5B;display:block;width:27px;height:27px;line-height:27px;margin:0 auto;border-radius:50%}
 .monthgrid .mday small{font-size:9px;color:#A5AFB9;display:block;margin-top:1px}
 .monthgrid .mday .mdots{display:flex;gap:2px;justify-content:center;height:4px;margin-top:2px}
@@ -456,6 +480,17 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .brief-detail p{margin:0 0 7px}
 .brief-detail b{color:#1F3550}
 .brief-detail .ask{display:block;width:100%;border:0;border-radius:10px;background:var(--blue);color:#fff;padding:9px;font-size:12px;font-weight:650;cursor:pointer;margin-top:4px}
+/* 预选 */
+.pending-card{padding:13px 15px}
+.pending-card .sub{font-size:11px;color:#9A9A9A;margin-top:3px}
+.p-empty{font-size:11.5px;color:#A8B0B8;text-align:center;padding:12px 0 4px}
+.p-item{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);border-left:3px solid var(--blue);border-radius:9px;padding:8px 10px;margin-top:8px;font-size:12px;color:#3C4B5A}
+.p-item em{font-style:normal;font-size:10px;color:#8A98A6;flex:none}
+.p-item b{font-size:10px;padding:2px 5px;border-radius:5px;flex:none}
+.p-item.q1{border-left-color:#D95353}.p-item.q1 b{background:rgba(217,83,83,.13);color:#B54848}
+.p-item.q2{border-left-color:#D69B2C}.p-item.q2 b{background:rgba(214,155,44,.15);color:#A87C2F}
+.p-item.q3{border-left-color:#4A7BD6}.p-item.q3 b{background:rgba(74,123,214,.13);color:#4A7BD6}
+.p-item.q4{border-left-color:#2FA57F}.p-item.q4 b{background:rgba(47,165,127,.14);color:#2C8D6D}
 /* 任务创建流程弹层 */
 .taskflow h3{font-size:17px}
 .taskflow .tf-sub{font-size:12px;color:#8A8A8A;margin:-4px 0 14px}
@@ -478,6 +513,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .tf-tabs span.on{color:var(--blue);font-weight:700;border-bottom:2px solid var(--blue)}
 .tf-field{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#F6F8FB;border-radius:12px;margin-bottom:8px;font-size:13px;color:#415164}
 .tf-field input{border:0;background:transparent;text-align:right;font-size:13px;color:var(--blue);font-family:inherit;outline:none;width:135px}
+.tf-quad-label{font-size:11px;color:#8A98A6;font-weight:650;margin:2px 0 7px}
 .tf-quad{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
 .tf-quad span{font-size:11.5px;text-align:center;padding:9px 4px;border-radius:10px;background:#F3F6F9;color:#667586;cursor:pointer;border:1px solid transparent}
 .tf-quad span.on{font-weight:700;border-color:currentColor;background:rgba(255,255,255,.9)}
@@ -497,6 +533,10 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .quad-card .qt:last-child{border-bottom:0}
 .quad-card .qt span{width:14px;height:14px;border:1.3px solid #C3CDD7;border-radius:4px;flex:none;font-size:9px;display:grid;place-items:center;color:transparent;cursor:pointer}
 .quad-card .qt span.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.qsrc{display:inline-block;font-style:normal;font-size:9.5px;line-height:1;padding:3px 5px;border-radius:5px;margin-right:4px;flex:none;font-weight:700}
+.qsrc.memo{background:rgba(123,200,246,.18);color:#2B7BB0}
+.qsrc.study{background:rgba(138,139,232,.16);color:#5B54B0}
+.qsrc.sport{background:rgba(79,201,174,.18);color:#248A73}
 /* 记账详情 */
 .fin-page{padding:16px 18px 120px;background:linear-gradient(180deg,#E9EDFA 0%,#F3F4F9 32%,#F6F7FA 100%)}
 .fin-top{display:flex;align-items:center;justify-content:space-between;padding:2px 0 12px}
@@ -553,18 +593,34 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <h1 class="ob-name">嗨，<span class="nameEcho">zoye</span>，很高兴认识你。<br>现在我知道你的名字了，<br>我也想有一个。<br>给我起个名字吧。</h1>
         <input class="ob-input" id="aiNameInput" placeholder="取个名字…" maxlength="12" aria-label="给 AI 起的名字" />
         <div class="ob-any" id="btnRandomName" style="cursor:pointer"><span class="k">⌨</span> 随便取一个</div>
-        <div class="ob-foot inline"><button class="btn dark" id="btnAiNameNext" data-go="ob-avatar">继续</button></div>
+        <div class="ob-foot inline"><button class="btn dark" id="btnAiNameNext" data-go="ob-scenes">继续</button></div>
         <div class="keypad">
           <div class="krow"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span></div>
           <div class="krow"><span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span></div>
           <div class="krow"><span class="wide">⇧</span><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span><span class="wide">⌫</span></div>
-          <div class="krow"><span class="wide">符</span><span class="wide">123</span><span>，</span><span class="wide">空格</span><span>。</span><span class="send" data-go="ob-avatar">发送</span></div>
+          <div class="krow"><span class="wide">符</span><span class="wide">123</span><span>，</span><span class="wide">空格</span><span>。</span><span class="send" data-go="ob-scenes">发送</span></div>
           <div class="ksys"><span>⌨</span><span>😊</span><span>⌄</span></div>
         </div>
       </div>
 
+      <!-- ===== 新引导：先选想让我帮你做的事 ===== -->
+      <div class="page noTab" id="ob-scenes">
+        <div class="onboard-top"><div class="back" data-go="ob-ainame">‹</div><div class="progress"><i style="width:52%"></i></div></div>
+        <div class="dots"><i></i><i class="on"></i></div>
+        <h1 class="ob-name">想让我先帮你<br>做点什么？</h1>
+        <p class="ob-sub" style="text-align:left">按顺序来，之后随时都能改。</p>
+        <div class="scene-list">
+          <div class="scene-row on" data-scene><span class="sico s1">▦</span><div class="col"><b>任务档期</b><small>把要做的事排进日历，按时提醒</small></div><span class="scheck">✓</span></div>
+          <div class="scene-row on" data-scene><span class="sico s2">✎</span><div class="col"><b>收集备忘</b><small>一句话记下来，想找时问我就行</small></div><span class="scheck">✓</span></div>
+          <div class="scene-row on" data-scene><span class="sico s3">¥</span><div class="col"><b>财务记账</b><small>日常收支、预算与月结余</small></div><span class="scheck">✓</span></div>
+          <div class="scene-row on" data-scene><span class="sico s4">♡</span><div class="col"><b>健康数据</b><small>睡眠、运动和饮食记录</small></div><span class="scheck">✓</span></div>
+          <div class="scene-row on" data-scene><span class="sico s5">✦</span><div class="col"><b>工作学习</b><small>项目、会议、资料与进度整理</small></div><span class="scheck">✓</span></div>
+        </div>
+        <div class="ob-foot"><button class="btn dark" data-go="ob-avatar">继续</button></div>
+      </div>
+
       <div class="page noTab" id="ob-avatar">
-        <div class="onboard-top"><div class="back" data-go="ob-ainame">‹</div><div class="progress"><i style="width:58%"></i></div></div>
+        <div class="onboard-top"><div class="back" data-go="ob-scenes">‹</div><div class="progress"><i style="width:58%"></i></div></div>
         <div class="dots"><i></i><i class="on"></i></div>
         <h1 style="text-align:center;font-size:22px;font-weight:700;margin:4px 0 0">给<span class="aiNameEcho">小伴</span>选个头像吧！</h1>
         <div class="avatar-stage">
@@ -590,7 +646,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
             <div class="mood-bar"><i style="--h:#7BC8F6"></i><i style="--h:#A88BE8"></i><i style="--h:#F6C177"></i><i style="--h:#7BD5A0"></i><i style="--h:#F08FA0"></i></div>
             <div class="mood-label">情绪可视化 · 把理不清说不明的感受，变成看得见的色彩与文字</div>
           </div>
-          <p class="kr-p kr-anim">小伴不只能记录——<span class="kr-em">生活需求匹配</span>、<span class="kr-em">技能变现</span>、<span class="kr-em">日程管理</span>、<span class="kr-em">工作衔接助手</span>、<span class="kr-em">财务记账</span>、<span class="kr-em">健康数据管理</span>，都在我的能力范围内。想到什么直接说出来就好，功能上的想法也欢迎随时反馈。</p>
+          <p class="kr-p kr-anim">小伴不只能记录——<span class="kr-em">任务档期</span>、<span class="kr-em">收集备忘</span>、<span class="kr-em">财务记账</span>、<span class="kr-em">健康数据</span>、<span class="kr-em">工作学习</span>，都在我的能力范围内。想到什么直接说出来就好，功能上的想法也欢迎随时反馈。</p>
           <div class="kr-vision kr-anim">AI 能成为"生活的工具"<br>而人才能成为<em>"生活的意义本身"</em></div>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="ob-thanks">继续</button><div class="ob-note">可随时修改</div></div>
@@ -614,21 +670,20 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <h1 data-page-node-id="C1AFysH3TZ1Re7lqlweHpE" class="ob-title">我需要了解你，<br data-page-node-id="bFXJtxmsmfLtOylkkac2fW">才能帮助你</h1>
         <p data-page-node-id="AVVCOY6BvkelyxnGxQ6fsD" class="ob-sub">我会用你连接的数据，构建关于你的记忆。</p>
 
-        <div data-page-node-id="2qUJq6xWs29W7A7St3dOzW" class="conn-card" data-sheet="calendar"><div data-page-node-id="ZJjZjGHOtrQXXkevFgHMva" class="appico" style="background:linear-gradient(145deg,#F4705E,#D8443C)">📅</div><div data-page-node-id="iMiq0oYFbo9IyMAGVzMNA2" class="col"><div data-page-node-id="4RnrbmOt0QiDsCyoTNHK1E" class="t">安卓日历</div><div data-page-node-id="Vqvali3F8dh86mRyejhlwT" class="d">查询日程，安排时间</div><span data-page-node-id="3mEr3Nnq7D3PXi54MXqtVn" class="st">+ 连接</span></div></div>
-        <div data-page-node-id="BY0ubK1pHaKa3l5wIoxDc0" class="conn-card" data-sheet="contacts"><div data-page-node-id="QxkSGVMgnBLAH140jGKqEH" class="appico" style="background:linear-gradient(145deg,#4FC9AE,#199E84)">👤</div><div data-page-node-id="ugm4gqeBGmd7AmGyR1fPsE" class="col"><div data-page-node-id="3ZNxXgvDM9E8UYkROmFvdc" class="t">通讯录</div><div data-page-node-id="H2x5I67BeiJa8eSWdBFTcP" class="d">找到联系人和联系方式</div><span data-page-node-id="dIZUlW6czfLqXsSZWSa58s" class="st">+ 连接</span></div></div>
-        <div data-page-node-id="ORwwWJWyGuiliq0VjhSo6y" class="conn-card" data-sheet="sms"><div data-page-node-id="5THZTjAziVH4few7ISxEER" class="appico" style="background:linear-gradient(145deg,#6FD68E,#31AC5A)">💬</div><div data-page-node-id="MY2G0n9nin36M7izdQ1Eoc" class="col"><div data-page-node-id="HAxRtTxR9dEMDETVs6IFvh" class="t">短信</div><div data-page-node-id="UaQdZJpDYBGpz6B8XkFCy4" class="d">从短信中找到所需信息</div><span data-page-node-id="hziOM0tncloKBEGGSITnlP" class="st">+ 连接</span></div></div>
-        <div data-page-node-id="CJEHanNSBqNTQWdLieOLWN" class="conn-card"><div data-page-node-id="Xm940HxgvbhvtxF6WV7zVk" class="appico" style="background:linear-gradient(145deg,#6BAEF0,#2C7DD6)">📁</div><div data-page-node-id="MtngiT4LFFmcYXq3p1Vt6r" class="col"><div data-page-node-id="gL5Jnj8hZ4KhLjALMkTdLc" class="t">安卓文件系统</div><div data-page-node-id="QYVujcrudJHjospXUNa0c7" class="d">查找手机文件，梳理内容</div><span data-page-node-id="Id6Ho7UBZCEEn1NiPGH1j2" class="st done">✓ 已连接</span></div></div>
-        <div data-page-node-id="5gVxTMNUxayyiUrX2HyD6P" class="conn-card" data-sheet="feishu"><div data-page-node-id="Iyi5TDPqGDUEYolc68ia1i" class="appico" style="background:linear-gradient(145deg,#5BC8F5,#2B7FE0)">🪶</div><div data-page-node-id="yaAwlzs9QlG8HSQa4Eqqlu" class="col"><div data-page-node-id="NDc0KyaSIrrodS1peTbrgU" class="t">飞书</div><div data-page-node-id="vKabxyhSB33Qobea1fvCal" class="d">查找工作资料，安排日程</div><span data-page-node-id="NQofCX2mlCFx1GrL5WJm06" class="st">+ 连接</span></div></div>
-
-                <div class="conn-card" data-sheet="wechat"><div class="appico" style="background:linear-gradient(145deg,#5FD48A,#07C160)">💬</div><div class="col"><div class="t">微信</div><div class="d">聊天记录、朋友圈与联系人</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="douyin"><div class="appico" style="background:linear-gradient(145deg,#5A5A62,#161823)">🎵</div><div class="col"><div class="t">抖音</div><div class="d">收藏、观看记录与兴趣内容</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="xiaohongshu"><div class="appico" style="background:linear-gradient(145deg,#FF7B8F,#FF2442)">📕</div><div class="col"><div class="t">小红书</div><div class="d">笔记收藏与种草清单</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="qq"><div class="appico" style="background:linear-gradient(145deg,#5AC8FA,#12B7F5)">🐧</div><div class="col"><div class="t">QQ</div><div class="d">好友、群聊与文件传输</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="weibo"><div class="appico" style="background:linear-gradient(145deg,#FFA36B,#E6162D)">🌐</div><div class="col"><div class="t">微博</div><div class="d">热点、关注与转发内容</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="dingtalk"><div class="appico" style="background:linear-gradient(145deg,#5AA9FF,#1677FF)">📌</div><div class="col"><div class="t">钉钉</div><div class="d">工作消息、审批与考勤</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="wecom"><div class="appico" style="background:linear-gradient(145deg,#5BC8A0,#2EAB6A)">🏢</div><div class="col"><div class="t">企业微信</div><div class="d">组织架构与工作沟通</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="meeting"><div class="appico" style="background:linear-gradient(145deg,#7B93FA,#4562F0)">📹</div><div class="col"><div class="t">腾讯会议</div><div class="d">会议日程与历史纪要</div><span class="st">+ 连接</span></div></div>
-        <div class="conn-card" data-sheet="wps"><div class="appico" style="background:linear-gradient(145deg,#5AA9F0,#1E88E5)">📄</div><div class="col"><div class="t">WPS Office</div><div class="d">文档、表格与云盘文件</div><span class="st">+ 连接</span></div></div>
+                <div class="conn-card" data-sheet="calendar"><div class="appico" style="background:linear-gradient(145deg,#F4705E,#D8443C)">📅</div><div class="col"><div class="t">安卓日历</div><div class="d">查询日程，安排时间</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="contacts"><div class="appico" style="background:linear-gradient(145deg,#4FC9AE,#199E84)">👤</div><div class="col"><div class="t">通讯录</div><div class="d">找到联系人和联系方式</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="sms"><div class="appico" style="background:linear-gradient(145deg,#6FD68E,#31AC5A)">💬</div><div class="col"><div class="t">短信</div><div class="d">从短信中找到所需信息</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card"><div class="appico" style="background:linear-gradient(145deg,#6BAEF0,#2C7DD6)">📁</div><div class="col"><div class="t">安卓文件系统</div><div class="d">查找手机文件，梳理内容</div><span class="st done">✓ 已连接</span></div></div>
+        <div class="conn-card" data-sheet="wechat"><div class="appico" style="background:linear-gradient(145deg,#5FD48A,#07C160)">💬</div><div class="col"><div class="t">微信</div><div class="d">聊天记录、朋友圈与联系人</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="qq"><div class="appico" style="background:linear-gradient(145deg,#5AC8FA,#12B7F5)">🐧</div><div class="col"><div class="t">QQ</div><div class="d">好友、群聊与文件传输</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="wecom"><div class="appico" style="background:linear-gradient(145deg,#5BC8A0,#2EAB6A)">🏢</div><div class="col"><div class="t">企业微信</div><div class="d">组织架构与工作沟通</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="feishu"><div class="appico" style="background:linear-gradient(145deg,#5BC8F5,#2B7FE0)">🪶</div><div class="col"><div class="t">飞书</div><div class="d">查找工作资料，安排日程</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="dingtalk"><div class="appico" style="background:linear-gradient(145deg,#5AA9FF,#1677FF)">📌</div><div class="col"><div class="t">钉钉</div><div class="d">工作消息、审批与考勤</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="meeting"><div class="appico" style="background:linear-gradient(145deg,#7B93FA,#4562F0)">📹</div><div class="col"><div class="t">腾讯会议</div><div class="d">会议日程与历史纪要</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="wps"><div class="appico" style="background:linear-gradient(145deg,#5AA9F0,#1E88E5)">📄</div><div class="col"><div class="t">WPS Office</div><div class="d">文档、表格与云盘文件</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="douyin"><div class="appico" style="background:linear-gradient(145deg,#5A5A62,#161823)">🎵</div><div class="col"><div class="t">抖音</div><div class="d">收藏、观看记录与兴趣内容</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="xiaohongshu"><div class="appico" style="background:linear-gradient(145deg,#FF7B8F,#FF2442)">📕</div><div class="col"><div class="t">小红书</div><div class="d">笔记收藏与种草清单</div><span class="st ">+ 连接</span></div></div>
+        <div class="conn-card" data-sheet="weibo"><div class="appico" style="background:linear-gradient(145deg,#FFA36B,#E6162D)">🌐</div><div class="col"><div class="t">微博</div><div class="d">热点、关注与转发内容</div><span class="st ">+ 连接</span></div></div>
 </div>
 
       <!-- ===== 聊天 ===== -->
@@ -676,14 +731,21 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
             <p><b>今天</b>：09:30 投资项目讨论会是唯一硬日程，18:00 前整理好复盘材料；晚上 23:00 前上床——你已经连续 3 天晚睡，今晚是关键。</p>
             <p><b>明后天</b>：12/12 周六 11:00 健康训练回顾、14:00 订阅扣费检查；12/13 周日先把周一例会的 3 个议题列出来。</p>
             <p>还有拿不准的？可以直接问小伴，比如“明天下午 2:30 有提醒，和我原来的安排冲突吗？”</p>
-            <button class="ask" data-briefchat>让小伴帮我梳理这段话 →</button>
+            <button class="ask" data-briefchat>找<span class="aiNameEcho">小伴</span>去聊 →</button>
           </div>
         </div>
         <div class="prefbar">⚙ 内容偏好设置：结合你的日程、待办和近期关注，梳理今天最重要的事</div>
 
+        <!-- 预选：加号创建的任务先落在这里 -->
+        <div class="card pending-card">
+          <div class="row"><span class="brief-ico" style="background:rgba(168,139,232,.14);color:#7B5FCF">◷</span><div class="col"><b>预选</b><div class="sub" id="pendingSub">加号创建的任务会直接放在这里</div></div></div>
+          <div id="pendingList"><div class="p-empty">还没有预选，点右下角 ＋ 说一句就行</div></div>
+        </div>
+
         <!-- 日期条 + 今日档期：切换日期联动时间轴（参考图日历视图） -->
         <div class="daypanel" id="dayPanel">
-          <div class="panel-head"><b id="monthTitle">12月</b><span class="gsub">点日历展开整月 · 选日期看档期</span><span class="cal-toggle" data-cal-toggle title="展开月历">▦</span></div>
+          <div class="panel-head"><span class="m-nav" data-month="-1">‹</span><b id="monthTitle" data-month-picker>12月 ▾</b><span class="m-nav" data-month="1">›</span><span class="gsub">点月份选月 · 点日期看档期</span><span class="cal-toggle" data-cal-toggle title="展开月历">▦</span></div>
+          <div class="month-picker" id="monthPicker"></div>
           <div class="weekbar" id="weekBar">
             <span class="wk-prev" data-week="-1">‹</span>
             <div class="weekdays" id="weekDays"></div>
@@ -733,23 +795,23 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <!-- ===== 四象限 ===== -->
       <div class="page quad-page" id="quadrant">
         <div class="chat-top"><span class="back" data-go="today">‹</span><h1 style="margin:0;font-size:22px">四象限</h1><span class="round" data-toast="演示 · 按重要 / 紧急自动归类">⋯</span></div>
-        <div class="prefbar">按「重要 × 紧急」自动整理：先看红色，再安排黄色；蓝色可委托，绿色有空再做。</div>
+        <div class="prefbar">只整理「<b>收集备忘 / 工作学习 / 锻炼计划</b>」三类事；财务记账单独在账本里，不进四象限。</div>
         <div class="quad-grid">
           <div class="quad-card qc1"><h4><i>I</i>重要且紧急</h4>
-            <div class="qt"><span>□</span>研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论</div>
-            <div class="qt"><span>✓</span>投资项目讨论会材料（12/11 09:30）</div>
+            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论</div>
+            <div class="qt"><span>✓</span><em class="qsrc memo">收集备忘</em>投资项目讨论会材料，12/11 09:30 前备好</div>
           </div>
           <div class="quad-card qc2"><h4><i>II</i>重要不紧急</h4>
-            <div class="qt"><span>□</span>把 PPT 做完，同时补齐小程序图片和页面</div>
-            <div class="qt"><span>□</span>下周一例会 3 个议题预整理</div>
+            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>把 PPT 做完，同时补齐小程序图片和页面</div>
+            <div class="qt"><span>□</span><em class="qsrc sport">锻炼计划</em>本周三次力量训练，排到周二/四/六早上</div>
           </div>
           <div class="quad-card qc3"><h4><i>III</i>不重要但紧急</h4>
             <div class="qt" style="color:#A6AFB8;justify-content:center;border:0">没有任务</div>
           </div>
           <div class="quad-card qc4"><h4><i>IV</i>不重要不紧急</h4>
-            <div class="qt"><span>□</span>游戏陪玩这边落实，以及李哥那边的社交平台</div>
-            <div class="qt"><span>□</span>以后背 200 个以上的单词</div>
-            <div class="qt"><span>□</span>10:30–12:30 小程序开发、写代码 / 联调</div>
+            <div class="qt"><span>□</span><em class="qsrc memo">收集备忘</em>游戏陪玩这边落实，以及李哥那边的社交平台</div>
+            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>以后背 200 个以上的单词</div>
+            <div class="qt"><span>□</span><em class="qsrc sport">锻炼计划</em>晚饭后散步 30 分钟，睡前拉伸 10 分钟</div>
           </div>
         </div>
       </div>
@@ -1017,6 +1079,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     <button data-page-node-id="XCTMg9lA9myDUdVbhCsF4n" data-go="onboard">01 · 连接器引导「我需要了解你」</button>
     <button data-go="ob-name">01a · 新用户教程「你叫什么名字」</button>
     <button data-go="ob-ainame">01b · 给 AI 取名「给我起个名字吧」</button>
+    <button data-go="ob-scenes">01c · 先选要帮你做的五件事</button>
     <button data-go="ob-avatar">01c · 选头像「给小伴选个头像」</button>
     <button data-go="ob-know">01d · 了解确认「看看我对你的了解」</button>
     <button data-go="ob-thanks">01e · 完成「谢谢你的信任」</button>
@@ -1139,26 +1202,36 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       el.innerHTML='<span class="wd">'+WDN[d.getDay()]+'</span><span class="dn">'+d.getDate()+'</span><div class="dots">'+dots+'</div>';
       wrap.appendChild(el);
     }
-    var m=base.getMonth()+1;
-    var mt=document.getElementById('monthTitle'); if(mt) mt.textContent=m+'月';
-    document.getElementById('scheduleDate').textContent=m+'月 · 点方框勾选完成';
     renderMonth();
   }
   function renderMonth(){
     var wrap=document.getElementById('monthGrid'); if(!wrap) return;
+    var mt=document.getElementById('monthTitle'); if(mt) mt.textContent=(calMonth.m+1)+'月 ▾';
     var first=new Date(2026,calMonth.m,1);
     var start=(first.getDay()+6)%7; /* 周一起始 */
+    var days=new Date(2026,calMonth.m+1,0).getDate();
+    var blanksBefore=start, blanksAfter=42-start-days;
     wrap.innerHTML='<span class="mh">一</span><span class="mh">二</span><span class="mh">三</span><span class="mh">四</span><span class="mh">五</span><span class="mh">六</span><span class="mh">日</span>';
-    for(var i=0;i<42;i++){
-      var d=new Date(2026,calMonth.m,1-start+i),key=(d.getMonth()+1)+'/'+d.getDate();
+    function blank(){var b=document.createElement('div');b.className='mday blank';wrap.appendChild(b)}
+    for(var b=0;b<blanksBefore;b++) blank();
+    for(var day=1;day<=days;day++){
+      var d=new Date(2026,calMonth.m,day),key=(d.getMonth()+1)+'/'+d.getDate();
       var plan=planFor(key,d.getDay()),dots='',shown=0;
       for(var j=0;j<plan.length&&shown<3;j++){var tp=plan[j][3];if(tp==='life')continue;dots+='<i style="background:'+PTYPE[tp]+'"></i>';shown++}
       var el=document.createElement('div');
-      el.className='mday'+(d.getMonth()!==calMonth.m?' out':'')+(key===selKey?' on':'')+(key===TODAY_KEY?' istoday':'');
+      el.className='mday'+(key===selKey?' on':'')+(key===TODAY_KEY?' istoday':'');
       el.dataset.key=key;
-      el.innerHTML='<em>'+d.getDate()+'</em><small>'+(d.getMonth()!==calMonth.m?'':'')+'</small><div class="mdots">'+dots+'</div>';
+      el.innerHTML='<em>'+day+'</em><small></small><div class="mdots">'+dots+'</div>';
       wrap.appendChild(el);
     }
+    for(var e=0;e<blanksAfter;e++) blank();
+    renderMonthPicker();
+  }
+  function renderMonthPicker(){
+    var mp=document.getElementById('monthPicker'); if(!mp)return;
+    var h='';
+    for(var i=0;i<12;i++) h+='<span data-pickmonth="'+i+'"'+(i===calMonth.m?' class="on"':'')+'>'+(i+1)+'月</span>';
+    mp.innerHTML=h;
   }
   function endTime(t){
     var a=t.split(':'),n=parseInt(a[0])*60+parseInt(a[1])+30;
@@ -1203,17 +1276,20 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   function toast(t){var el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1600)}
 
   /* ===== 加号任务流：点按文字 / 长按语音 / 日期象限 ===== */
-  var tfState={text:'',date:'12/12',time:'15:15',quad:'q1',repeat:'不重复',type:'work'};
+  var tfState={text:'',date:'12/11',time:'09:30',quad:'q1',type:'work'};
   var tfNames={q1:'重要且紧急',q2:'重要不紧急',q3:'不重要但紧急',q4:'不重要不紧急'};
+  var pendingTasks=[];
   function tfParse(text){
     var date=text.indexOf('后天')>=0?'12/13':(text.indexOf('明天')>=0?'12/12':TODAY_KEY);
     var m=text.match(/(\d{1,2})[:：](\d{2})/),hh=0;
     if(m){hh=parseInt(m[1]);if(/下午|晚上/.test(text)&&hh<12)hh+=12;if(/上午|早上/.test(text)&&hh===12)hh=0}
-    var time=m?('0'+hh).slice(-2)+':'+m[2]:'15:15';
-    var quad=/不重要.*紧急|不紧急.*重要/.test(text)?'q3':(/重要.*不紧急|不紧急.*重要/.test(text)?'q2':(/紧急/.test(text)?'q1':'q4'));
-    if(/不重要不紧急/.test(text))quad='q4';
-    var type=/记账|花费|买|付/.test(text)?'money':(/健康|运动|睡眠|散步/.test(text)?'health':'work');
-    tfState.date=date;tfState.time=time;tfState.quad=quad;tfState.type=type;tfState.text=text;
+    var time=m?('0'+hh).slice(-2)+':'+m[2]:'09:30';
+    var type=/记账|花费|买|付/.test(text)?'money':(/健康|运动|睡眠|散步|锻炼/.test(text)?'health':'work');
+    tfState.date=date;tfState.time=time;tfState.type=type;tfState.text=text;
+  }
+  function tfQuadHtml(){
+    return '<div class="tf-quad-label">归到四象限 · 点一下即可改</div><div class="tf-quad">'+
+      Object.keys(tfNames).map(function(k){return '<span class="'+k+(tfState.quad===k?' on':'')+'" data-tfquad="'+k+'">'+tfNames[k]+'</span>'}).join('')+'</div>';
   }
   function openTaskFlow(step){
     closeSheet();
@@ -1223,39 +1299,43 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   function renderTaskFlow(step){
     var body=document.getElementById('tfBody'),title=document.getElementById('tfTitle'),sub=document.getElementById('tfDesc');
     if(!body)return;
-    title.textContent=step==='choose'?'添加任务':(step==='text'?'文字输入':(step==='voice'?'语音输入':'确认任务'));
-    sub.textContent=step==='choose'?'一句话就好，时间和象限我来识别':(step==='text'?'说清楚时间、事情和重要性':(step==='voice'?'长按说，松手后自动识别':'检查日期、时间和四象限'));
+    title.textContent=step==='choose'?'添加任务':(step==='text'?'文字输入':'语音输入');
+    sub.textContent=step==='choose'?'选一种方式，识别后直接进预选':(step==='text'?'一句话就好，不用填日期表':'长按说，松手后直接进预选');
     if(step==='choose'){
-      body.innerHTML='<div class="tf-row" data-tf="text"><span class="ti">✎</span><span class="col"><b>文字输入</b><small>例如：明天下午 3 点开会 30 分钟，重要且紧急</small></span></div>'+
+      body.innerHTML='<div class="tf-row" data-tf="text"><span class="ti">✎</span><span class="col"><b>文字输入</b><small>例如：明天下午 2:30 准备讨论会</small></span></div>'+
         '<div class="tf-row" data-tf="voice"><span class="ti">🎙</span><span class="col"><b>语音输入</b><small>长按加号直接说，松手自动识别</small></span></div>';
     }else if(step==='text'){
-      body.innerHTML='<textarea class="tf-input" id="tfText" placeholder="明天下午 2:30 提醒我准备投资项目讨论会，重要且紧急">'+tfState.text+'</textarea>'+
-        '<div class="tf-chips"><span class="chip" data-tfexample="明天下午 3 点看牙，重要且紧急">明天 15:00 看牙</span><span class="chip" data-tfexample="后天 10:00 交周报，重要不紧急">后天 10:00 交周报</span></div>'+
-        '<button class="tf-primary" data-tf="recognize">让小伴识别 →</button>';
-    }else if(step==='voice'){
-      body.innerHTML='<div class="tf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
-        '<div class="tf-recognized">正在听…<br><b>示例语音：</b>明天下午 2:30 提醒我准备投资项目讨论会，30 分钟，重要且紧急</div>'+
-        '<button class="tf-primary" data-tf="voiceDone">用示例继续 →</button>';
+      body.innerHTML='<textarea class="tf-input" id="tfText" placeholder="明天下午 2:30 提醒我准备投资项目讨论会">'+tfState.text+'</textarea>'+
+        tfQuadHtml()+'<button class="tf-primary" data-tf="recognize">识别并加入预选 →</button>';
     }else{
-      body.innerHTML='<div class="tf-recognized"><b>已识别：</b>'+tfState.date+'（周'+WDN[new Date(2026,parseInt(tfState.date.split('/')[0])-1,parseInt(tfState.date.split('/')[1])).getDay()]+'） '+tfState.time+'–'+endTime(tfState.time)+' · '+tfNames[tfState.quad]+'</div>'+
-        '<div class="tf-tabs"><span class="on">日期</span><span>时间段</span></div>'+
-        '<div class="tf-field"><span>日期</span><input id="tfDate" value="'+tfState.date+'"></div>'+
-        '<div class="tf-field"><span>时间</span><input id="tfTime" type="time" value="'+tfState.time+'"></div>'+
-        '<div class="tf-field"><span>提醒</span><span style="color:#415164">准时 ⨯</span></div>'+
-        '<div class="tf-field"><span>重复</span><span class="chip" data-tf="repeat" style="padding:4px 9px;font-size:11px">'+tfState.repeat+' ›</span></div>'+
-        '<div class="tf-quad">'+Object.keys(tfNames).map(function(k){return '<span class="'+k+(tfState.quad===k?' on':'')+'" data-tfquad="'+k+'">'+tfNames[k]+'</span>'}).join('')+'</div>'+
-        '<button class="tf-primary" data-tf="create">创建任务</button>';
+      body.innerHTML='<div class="tf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
+        '<div class="tf-recognized"><b>正在听…</b><br>示例语音：明天下午 2:30 提醒我准备投资项目讨论会，30 分钟</div>'+
+        tfQuadHtml()+'<button class="tf-primary" data-tf="voiceDone">识别并加入预选 →</button>';
     }
   }
   function tfCreate(){
-    var di=document.getElementById('tfDate'),ti=document.getElementById('tfTime');
-    if(di&&di.value)tfState.date=di.value; if(ti&&ti.value)tfState.time=ti.value;
+    var ta=document.getElementById('tfText');
+    var raw=(ta&&ta.value.trim())?ta.value.trim():'明天下午 2:30 准备投资项目讨论会';
+    tfParse(raw);
+    var clean=tfState.text.replace(/明天|后天|今天|上午|下午|晚上|早上/g,'').trim()||'新任务';
     var arr=planFor(tfState.date,0);
-    arr.push([tfState.time,tfState.text.replace(/明天|后天|今天/g,'').trim()||'新任务',tfNames[tfState.quad]+' · '+tfState.repeat,tfState.type,0]);
+    arr.push([tfState.time,clean,tfNames[tfState.quad]+' · 预选',tfState.type,0]);
     arr.sort(function(a,b){return a[0].localeCompare(b[0])});
+    pendingTasks.unshift({text:clean,date:tfState.date,time:tfState.time,quad:tfState.quad});
+    renderPending();
     closeSheet();
-    if(tfState.date!==selKey){switchDay(tfState.date);toast('已加入 '+tfState.date+' 档期')}else{renderToday();toast('任务已加入今日档期')}
+    if(tfState.date!==selKey){switchDay(tfState.date);toast('已加入预选 · '+tfState.date)}else{renderToday();toast('已加入预选')}
   }
+  function renderPending(){
+    var list=document.getElementById('pendingList'); if(!list)return;
+    var sub=document.getElementById('pendingSub');
+    if(sub) sub.textContent=pendingTasks.length?('已加入 '+pendingTasks.length+' 条 · 点击可试'):'加号创建的任务会直接放在这里';
+    if(!pendingTasks.length){list.innerHTML='<div class="p-empty">还没有预选，点右下角 ＋ 说一句就行</div>';return}
+    list.innerHTML=pendingTasks.slice(0,4).map(function(t){
+      return '<div class="p-item '+t.quad+'"><em>'+t.date+' '+t.time+'</em><b>'+tfNames[t.quad]+'</b><span>'+t.text+'</span></div>';
+    }).join('');
+  }
+
   function briefChat(){
     var chat=document.getElementById('chat'); if(!chat)return;
     var last=chat.querySelector('.bubble:last-of-type');
@@ -1283,6 +1363,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   if(nameIn) nameIn.addEventListener('input',function(){var n=nameIn.value.trim()||'你';var els=document.querySelectorAll('.nameEcho');els.forEach(function(el){el.textContent=n})});
   document.addEventListener('click',function(e){
     var av=e.target.closest('[data-avatar]'); if(av){document.querySelectorAll('[data-avatar]').forEach(function(a){a.classList.remove('sel')});av.classList.add('sel');var im=av.querySelector('img'),ka=document.getElementById('knowAvatar');if(im&&ka)ka.src=im.src;return}
+    var sc=e.target.closest('[data-scene]'); if(sc){sc.classList.toggle('on');return}
     var g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
     var ao=e.target.closest('[data-addopen]'); if(ao){openAdd();return}
     var ar=e.target.closest('.addrow'); if(ar){closeSheet();toast('演示 · '+ar.dataset.add);return}
@@ -1291,18 +1372,17 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var t=e.target.closest('.tab'); if(t){go(t.dataset.tab);return}
     var br=e.target.closest('[data-brief]'); if(br){var bc=document.getElementById('briefCard');bc.classList.toggle('open');document.getElementById('briefSub').textContent=bc.classList.contains('open')?'已生成 · 今天重点 + 明后天准备':'今天 6 项安排 · 明后天 2 件要提前准备';return}
     var bch=e.target.closest('[data-briefchat]'); if(bch){briefChat();return}
-    var ct=e.target.closest('[data-cal-toggle]'); if(ct){var dp=document.getElementById('dayPanel');dp.classList.toggle('expanded');if(dp.classList.contains('expanded'))renderMonth();return}
-    var md=e.target.closest('.mday'); if(md){switchDay(md.dataset.key);document.getElementById('dayPanel').classList.remove('expanded');return}
+    var ct=e.target.closest('[data-cal-toggle]'); if(ct){var dp=document.getElementById('dayPanel');dp.classList.toggle('expanded');dp.classList.remove('picking');if(dp.classList.contains('expanded'))renderMonth();return}
+    var mn=e.target.closest('[data-month]'); if(mn){var dp2=document.getElementById('dayPanel');calMonth.m=Math.max(0,Math.min(11,calMonth.m+parseInt(mn.dataset.month)));dp2.classList.add('expanded');dp2.classList.remove('picking');renderMonth();return}
+    var mpick=e.target.closest('[data-month-picker]'); if(mpick){var dp3=document.getElementById('dayPanel');dp3.classList.toggle('picking');if(dp3.classList.contains('picking'))renderMonthPicker();return}
+    var pm=e.target.closest('[data-pickmonth]'); if(pm){calMonth.m=parseInt(pm.dataset.pickmonth);var dp4=document.getElementById('dayPanel');dp4.classList.remove('picking');dp4.classList.add('expanded');renderMonth();return}
+    var md=e.target.closest('.mday'); if(md){switchDay(md.dataset.key);document.getElementById('dayPanel').classList.remove('expanded');document.getElementById('dayPanel').classList.remove('picking');return}
     var tf=e.target.closest('[data-tf]'); if(tf){
       var a=tf.dataset.tf;
       if(a==='close'){closeSheet();return}
       if(a==='text'||a==='voice'){renderTaskFlow(a);return}
-      if(a==='recognize'){var el=document.getElementById('tfText');tfParse(el&&el.value.trim()?el.value.trim():'明天下午 2:30 提醒我准备投资项目讨论会，重要且紧急');renderTaskFlow('confirm');return}
-      if(a==='voiceDone'){tfParse('明天下午 2:30 提醒我准备投资项目讨论会，30 分钟，重要且紧急');renderTaskFlow('confirm');return}
-      if(a==='repeat'){var reps=['不重复','每天','每工作日','每周','每月'];tfState.repeat=reps[(reps.indexOf(tfState.repeat)+1)%reps.length];tf.textContent=tfState.repeat+' ›';return}
-      if(a==='create'){tfCreate();return}
+      if(a==='recognize'||a==='voiceDone'||a==='create'){tfCreate();return}
     }
-    var ex=e.target.closest('[data-tfexample]'); if(ex){var ta=document.getElementById('tfText');if(ta)ta.value=ex.dataset.tfexample;return}
     var qd=e.target.closest('[data-tfquad]'); if(qd){tfState.quad=qd.dataset.tfquad;document.querySelectorAll('[data-tfquad]').forEach(function(x){x.classList.toggle('on',x.dataset.tfquad===tfState.quad)});return}
     var qb=e.target.closest('.quad-card .qt span'); if(qb){qb.classList.toggle('done');qb.textContent=qb.classList.contains('done')?'✓':'';return}
     var fd=e.target.closest('[data-fold]'); if(fd){fd.classList.toggle('open');return}
