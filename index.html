@@ -304,6 +304,18 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 #ob-know.show .kr-anim:nth-child(6){animation-delay:.52s}
 #ob-know.show .kr-anim:nth-child(7){animation-delay:.62s}
 @keyframes krIn{to{opacity:1;transform:none}}
+
+/* 感谢页：三色砖瓦先出现，0.5s 后文字渐显 */
+.thanks-bricks{display:flex;align-items:flex-end;justify-content:center;gap:9px;height:80px;margin:96px auto 34px}
+.thanks-bricks i{display:block;width:28px;height:var(--h);background:var(--c);border-radius:7px 7px 3px 3px;opacity:0;transform:scaleY(0);transform-origin:bottom;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+#ob-thanks.show .thanks-bricks i{animation:brickUp .35s cubic-bezier(.2,.8,.3,1) forwards}
+#ob-thanks.show .thanks-bricks i:nth-child(1){animation-delay:.04s}
+#ob-thanks.show .thanks-bricks i:nth-child(2){animation-delay:.10s}
+#ob-thanks.show .thanks-bricks i:nth-child(3){animation-delay:.16s}
+@keyframes brickUp{to{opacity:1;transform:scaleY(1)}}
+.thanks-reveal{opacity:0;transform:translateY(10px)}
+#ob-thanks.show .thanks-reveal{animation:thanksIn .55s ease .5s forwards}
+@keyframes thanksIn{to{opacity:1;transform:none}}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -375,9 +387,11 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <div class="page noTab" id="ob-thanks">
         <div class="onboard-top"><div class="back" data-go="ob-know">‹</div><div class="progress"><i style="width:100%"></i></div></div>
         <div class="dots"><i class="on"></i><i class="on"></i></div>
-        <div class="ob-end-icon">🛡️</div>
-        <h1 style="text-align:center;font-size:24px;font-weight:700;margin:0 0 10px">谢谢你的信任</h1>
-        <div class="ob-end-sub">你的隐私与安全，是我们最重要的事<br>一切都由你掌控，你可以随时永久删除自己的数据</div>
+        <div class="thanks-bricks"><i style="--c:#A3B8A5;--h:36px"></i><i style="--c:#DBCBA4;--h:56px"></i><i style="--c:#C6A0A0;--h:76px"></i></div>
+        <div class="thanks-reveal">
+          <h1 style="text-align:center;font-size:24px;font-weight:700;margin:0 0 14px">谢谢你的信任</h1>
+          <div class="ob-end-sub">每一次的「聊天、定任务、匹配下单」，你都在为人类在情绪数据与 AI 的研究添砖加瓦。<br>你提供的每一块砖瓦，正在建起无数栋高楼大厦。感谢有你同行。<br><br>你的隐私与安全，是我们最重要的事情。一切都由你掌控，你可以随时永久删除自己的数据。</div>
+        </div>
         <div class="ob-foot"><button class="btn dark" data-go="today">继续</button></div>
       </div>
 
