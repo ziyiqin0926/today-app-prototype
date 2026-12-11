@@ -568,6 +568,76 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
 .fin-tab div{font-size:10.5px;color:#8B93A0;text-align:center;cursor:pointer}
 .fin-tab div.on{color:#5A4FC0;font-weight:700}
 .fin-tab div i{display:block;font-size:17px;font-style:normal;margin-bottom:2px}
+
+/* 简报重点节点：红色重要事项标注 */
+.brief-key-line{border-left:3px solid #D95353;background:rgba(217,83,83,.08);border-radius:0 11px 11px 0;padding:8px 10px;margin:2px 0 9px}
+.brief-key{display:inline-block;font-size:10px;font-weight:700;color:#B54848;background:rgba(217,83,83,.15);border-radius:5px;padding:2px 6px;margin-right:5px;vertical-align:1px}
+/* 分类概览：四象限色线小提示 + 长按排序 */
+.quad-legend{display:flex;flex-wrap:wrap;gap:5px 8px;background:rgba(255,255,255,.42);border-radius:13px;padding:9px 10px;margin:0 0 10px}
+.quad-legend .ql{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#667586;white-space:nowrap}
+.quad-legend .ql i{width:13px;height:4px;border-radius:99px;display:block;flex:none}
+.quad-legend .q1 i{background:#D95353}.quad-legend .q2 i{background:#D69B2C}
+.quad-legend .q3 i{background:#4A7BD6}.quad-legend .q4 i{background:#2FA57F}
+.fold-head .drag{width:19px;flex:none;color:#AAB4BE;font-size:16px;cursor:grab;user-select:none;text-align:center}
+.fold-card.moving{opacity:.55;outline:2px dashed var(--blue)}
+.fold-card.sorted{animation:tlFade .3s ease}
+/* 任务编辑页 */
+#taskEdit{padding-bottom:76px}
+.te-title{font-size:17px;font-weight:700;color:#2B2B2B;flex:1;text-align:center}
+.te-drop{font-size:12px;color:#8A98A6;margin-left:3px}
+.te-date{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.6);border-radius:13px;padding:12px 13px;margin:6px 0 18px;font-size:13px;color:#596A7A;cursor:pointer}
+.te-date .te-box{width:17px;height:17px;border:1.5px solid #C3CDD7;border-radius:5px;flex:none}
+.te-date .te-arr{margin-left:auto;color:#AAB4BE}
+.te-name{width:100%;border:0;border-bottom:1px solid rgba(0,0,0,.08);background:transparent;outline:0;font-size:21px;font-weight:750;color:#202A34;padding:6px 2px 10px;font-family:inherit}
+.te-sublabel{font-size:11px;color:#A3ADB7;margin:18px 0 8px}
+.te-desc{width:100%;min-height:78px;resize:none;border:0;background:rgba(255,255,255,.5);border-radius:13px;padding:12px;font-size:13px;line-height:1.7;color:#3B4B5A;font-family:inherit;outline:0}
+.te-subitem{display:flex;align-items:center;gap:9px;font-size:13px;color:#4A5866;padding:11px 3px;border-bottom:1px solid rgba(0,0,0,.05)}
+.te-subitem i{font-style:normal;width:17px;height:17px;border:1.5px solid #C3CDD7;border-radius:5px;flex:none}
+.te-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.te-tags span{font-size:11px;font-weight:650;padding:6px 10px;border-radius:99px;background:rgba(0,154,231,.12);color:#1688C4;cursor:pointer}
+.te-tags span.q1{background:rgba(217,83,83,.13);color:#B54848}
+.te-tags span.rem{background:rgba(214,155,44,.15);color:#A87C2F}
+.te-toolbar{position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(255,255,255,.88);border-top:1px solid rgba(0,0,0,.05);display:flex;align-items:center;gap:20px;padding:0 22px;color:#6E7C8B;font-size:17px}
+.te-toolbar .grow{flex:1}
+.ep-month{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0 12px}
+.ep-month .ep-h,.ep-month span{text-align:center;font-size:11px;color:#8A98A6;padding:5px 0}
+.ep-month span.day{border-radius:9px;cursor:pointer;color:#3B4B5B}
+.ep-month span.day.on{background:var(--blue);color:#fff;font-weight:700}
+.ep-month span.day.blank{pointer-events:none}
+.ep-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.ep-chips span{padding:7px 10px;border-radius:9px;background:#F1F5F9;color:#68788A;font-size:11.5px;cursor:pointer}
+.ep-chips span.on{background:rgba(0,154,231,.14);color:#0A83BE;font-weight:700}
+/* 聊天底部留白：与输入框彻底分开 */
+#chat{padding-bottom:162px}
+.chat-tail{height:26px;margin:6px 12px 0;border-top:1px dashed rgba(120,140,160,.18)}
+.inbox{box-shadow:0 -3px 18px rgba(255,255,255,.55),0 6px 24px rgba(0,0,0,.08)}
+/* 加号：提醒方式多选 */
+.tf-rem-label{font-size:11px;color:#8A98A6;font-weight:650;margin:2px 0 7px}
+.tf-remind{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.tf-remind span{font-size:11.5px;text-align:center;padding:9px 4px;border-radius:10px;background:#F3F6F9;color:#667586;cursor:pointer;border:1px solid transparent}
+.tf-remind span.on{font-weight:700;border-color:#D69B2C;background:rgba(214,155,44,.12);color:#A87C2F}
+/* 四象限：色块item可滚动 + 点开编辑 */
+.quad-card{height:232px}
+.quad-card .qbody{height:166px;overflow-y:auto;scrollbar-width:none}
+.quad-card .qbody::-webkit-scrollbar{display:none}
+.quad-card .qt{cursor:pointer;align-items:flex-start}
+.qsrc.study{background:rgba(108,99,223,.14);color:#5A4FC0}
+/* 了解确认页：让小伴排序 */
+.kr-plan{margin-top:12px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.6);border:1px solid rgba(0,154,231,.2);font-size:12px;line-height:1.7;color:#4A5A6A}
+.kr-plan-go{display:inline-block;color:var(--blue);font-weight:700;cursor:pointer;margin-left:4px}
+#ob-know.show .kr-plan{animation-delay:.78s}
+/* 消息页：互动消息 / 平台消息 + 长按菜单 */
+.inter-item{background:linear-gradient(90deg,rgba(255,89,132,.13),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.7)}
+.inter-item .mico{background:linear-gradient(145deg,#FF8FAE,#F5406E)}
+.msg-badge{margin-left:auto;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:99px;background:#F5406E;color:#fff;font-size:10px;font-weight:700;flex:none}
+.msg-menu{position:absolute;z-index:98;background:#fff;border-radius:15px;box-shadow:0 12px 36px rgba(0,0,0,.18);padding:6px;min-width:168px;display:none}
+.msg-menu.show{display:block;animation:tlFade .2s ease}
+.msg-menu div{padding:11px 13px;font-size:12.5px;color:#37424E;cursor:pointer;border-radius:9px}
+.msg-menu div:active{background:#F2F6FA}
+.msg-menu div.danger{color:#E34A4A}
+.msg-menu .mm-sub{border-top:1px solid #EFF1F4;margin-top:4px;padding-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.msg-menu .mm-sub span{font-size:10.5px;padding:5px 7px;border-radius:7px;background:#F2F6FA;color:#667586;cursor:pointer}
+.msg-menu .mm-sub span.on{background:rgba(214,155,44,.18);color:#A87C2F;font-weight:700}
 </style>
 </head>
 <body data-page-node-id="IZZgXWXwNz4Pu8pzCH1py8">
@@ -612,9 +682,13 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <div class="scene-list">
           <div class="scene-row on" data-scene><span class="sico s1">▦</span><div class="col"><b>任务档期</b><small>把要做的事排进日历，按时提醒</small></div><span class="scheck">✓</span></div>
           <div class="scene-row on" data-scene><span class="sico s2">✎</span><div class="col"><b>收集备忘</b><small>一句话记下来，想找时问我就行</small></div><span class="scheck">✓</span></div>
+          <div class="scene-row on" data-scene><span class="sico s5">✦</span><div class="col"><b>工作学习</b><small>项目、会议、资料与进度整理</small></div><span class="scheck">✓</span></div>
           <div class="scene-row on" data-scene><span class="sico s3">¥</span><div class="col"><b>财务记账</b><small>日常收支、预算与月结余</small></div><span class="scheck">✓</span></div>
           <div class="scene-row on" data-scene><span class="sico s4">♡</span><div class="col"><b>健康数据</b><small>睡眠、运动和饮食记录</small></div><span class="scheck">✓</span></div>
-          <div class="scene-row on" data-scene><span class="sico s5">✦</span><div class="col"><b>工作学习</b><small>项目、会议、资料与进度整理</small></div><span class="scheck">✓</span></div>
+        </div>
+        <div class="quad-legend">
+          <span class="ql q1"><i></i>重要且紧急 · 立刻做</span><span class="ql q2"><i></i>重要不紧急 · 排时间</span>
+          <span class="ql q3"><i></i>不重要但紧急 · 可委托</span><span class="ql q4"><i></i>不重要不紧急 · 有空做</span>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="ob-avatar">继续</button></div>
       </div>
@@ -648,6 +722,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           </div>
           <p class="kr-p kr-anim">小伴不只能记录——<span class="kr-em">任务档期</span>、<span class="kr-em">收集备忘</span>、<span class="kr-em">财务记账</span>、<span class="kr-em">健康数据</span>、<span class="kr-em">工作学习</span>，都在我的能力范围内。想到什么直接说出来就好，功能上的想法也欢迎随时反馈。</p>
           <div class="kr-vision kr-anim">AI 能成为"生活的工具"<br>而人才能成为<em>"生活的意义本身"</em></div>
+          <div class="kr-plan kr-anim">事情的轻重缓急、难易程度拿不准？可以让<span class="aiNameEcho">小伴</span>帮你安排先后顺序。<span class="kr-plan-go" data-go="chat">去聊 →</span></div>
         </div>
         <div class="ob-foot"><button class="btn dark" data-go="ob-thanks">继续</button><div class="ob-note">可随时修改</div></div>
       </div>
@@ -713,6 +788,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           <div class="rbody">小米系统闹钟不支持指定日期，改为在日程上增加提醒。</div>
           <div class="rmeta"><span>📅 日程保留</span><span>🔔 14:15 提醒 · 14:00 可选</span><span>↩ 已给出替代方案</span></div>
         </div>
+        <div class="chat-tail"></div>
         <div data-page-node-id="DLD9i8AFW7Eu6KQ3oPtVQD" class="inspire" data-go="skills">✦ 灵感</div>
       </div>
 
@@ -723,24 +799,19 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           <div class="td-set" data-go="settings" title="设置">⚙</div>
         </div>
 
-        <!-- 早间简报：一句话总结今天 + 明后天准备 + 可追问 -->
+        <!-- 早间简报：重点简报 + 红色重要节点 + 可追问 -->
         <div class="card brief-card" id="briefCard">
-          <div class="row"><span class="brief-ico">☰</span><div class="col"><b>早间简报</b><div class="sub" id="briefSub">今天 6 项安排 · 明后天 2 件要提前准备</div></div></div>
-          <div class="brief-btn" data-brief>获取我的简报</div>
+          <div class="row"><span class="brief-ico">☰</span><div class="col"><b>我的重点简报</b><div class="sub" id="briefSub">今天重点 + 明后天准备 · 点开看重点节点</div></div></div>
+          <div class="brief-btn" data-brief>获取我的重点简报</div>
           <div class="brief-detail">
-            <p><b>今天</b>：09:30 投资项目讨论会是唯一硬日程，18:00 前整理好复盘材料；晚上 23:00 前上床——你已经连续 3 天晚睡，今晚是关键。</p>
+            <div class="brief-key-line"><span class="brief-key">重要且紧急</span><b>09:30 投资项目讨论会</b> · 唯一硬日程，18:00 前把复盘材料整理好。</div>
+            <p><b>今天</b>：早上起床后先过一遍会议要点；晚上 23:00 前上床——你已经连续 3 天晚睡，今晚是关键。</p>
             <p><b>明后天</b>：12/12 周六 11:00 健康训练回顾、14:00 订阅扣费检查；12/13 周日先把周一例会的 3 个议题列出来。</p>
             <p>还有拿不准的？可以直接问小伴，比如“明天下午 2:30 有提醒，和我原来的安排冲突吗？”</p>
             <button class="ask" data-briefchat>找<span class="aiNameEcho">小伴</span>去聊 →</button>
           </div>
         </div>
         <div class="prefbar">⚙ 内容偏好设置：结合你的日程、待办和近期关注，梳理今天最重要的事</div>
-
-        <!-- 预选：加号创建的任务先落在这里 -->
-        <div class="card pending-card">
-          <div class="row"><span class="brief-ico" style="background:rgba(168,139,232,.14);color:#7B5FCF">◷</span><div class="col"><b>预选</b><div class="sub" id="pendingSub">加号创建的任务会直接放在这里</div></div></div>
-          <div id="pendingList"><div class="p-empty">还没有预选，点右下角 ＋ 说一句就行</div></div>
-        </div>
 
         <!-- 日期条 + 今日档期：切换日期联动时间轴（参考图日历视图） -->
         <div class="daypanel" id="dayPanel">
@@ -756,11 +827,46 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           <div class="timeline" id="todayTimeline"></div>
         </div>
 
-        <!-- 分类概览：有收有放 -->
-        <div class="group">分类概览 <span class="gsub">点按展开 / 收起</span></div>
+        <!-- 分类概览：五项 · 长按 ≡ 调整顺序 -->
+        <div class="group">分类概览 <span class="gsub">点按展开 / 长按 ≡ 调整顺序</span></div>
+        <div class="quad-legend">
+          <span class="ql q1"><i></i>重要且紧急</span><span class="ql q2"><i></i>重要不紧急</span>
+          <span class="ql q3"><i></i>不重要但紧急</span><span class="ql q4"><i></i>不重要不紧急</span>
+        </div>
 
-        <div class="fold-card" data-fold>
-          <div class="fold-head"><span class="fold-ico money">¥</span><div class="col"><b>财务记账</b><div class="sub">本月支出 ¥2,340 · 月结余 ¥1,660</div></div><span class="fold-arr" data-go="finance" title="进入账本管理">›</span></div>
+        <div class="fold-card" data-fold data-sortable>
+          <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico task">☰</span><div class="col"><b>任务档期</b><div class="sub" id="taskFoldSub">与上方日期同步</div></div><span class="chip" data-go="quadrant" style="padding:5px 9px;font-size:11px">四象限 ›</span><span class="fold-arr">›</span></div>
+          <div class="fold-body">
+            <div class="fb-label">今日任务 · 与上方日期同步</div>
+            <div id="taskFoldList"></div>
+            <div class="fb-label">为你推荐</div>
+            <div class="mini-task reco" data-addtask="每日优先事项简报">每日优先事项简报 <em>＋</em></div>
+            <div class="mini-task reco" data-addtask="今日会议准备">今日会议准备 <em>＋</em></div>
+            <div class="mini-task reco" data-addtask="每周项目进展汇总">每周项目进展汇总 <em>＋</em></div>
+            <div class="mini-task reco" data-addtask="截止事项提前检查">截止事项提前检查 <em>＋</em></div>
+          </div>
+        </div>
+
+        <div class="fold-card" data-fold data-sortable>
+          <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico" style="background:linear-gradient(145deg,#8FB4F6,#5C86DF)">✎</span><div class="col"><b>收集备忘</b><div class="sub">一句话记下 · 11 条备忘 · 最近：小程序图片清单</div></div><span class="fold-arr">›</span></div>
+          <div class="fold-body">
+            <div class="mini-task" data-edit-text="小程序图片和页面清单">小程序图片和页面清单 <em>09:20</em></div>
+            <div class="mini-task" data-edit-text="研究淘宝店铺与各大店铺的逻辑">研究淘宝店铺与各大店铺的逻辑 <em>昨天</em></div>
+            <div class="fb-note">想到什么直接说一句，小伴会记进备忘，想找的时候问我就行。</div>
+          </div>
+        </div>
+
+        <div class="fold-card" data-fold data-sortable>
+          <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico" style="background:linear-gradient(145deg,#A9A0EE,#6C62DF)">✦</span><div class="col"><b>工作学习</b><div class="sub">项目 3 个 · 会议 2 场 · 本周进度 68%</div></div><span class="fold-arr">›</span></div>
+          <div class="fold-body">
+            <div class="mini-task" data-edit-text="投资项目讨论会材料（12/11 09:30）">投资项目讨论会材料 <em>09:30</em></div>
+            <div class="mini-task" data-edit-text="补齐小程序图片和页面">补齐小程序图片和页面 <em>进行中</em></div>
+            <div class="mini-task" data-edit-text="下周一例会 3 个议题预整理">下周一例会 3 个议题预整理 <em>待办</em></div>
+          </div>
+        </div>
+
+        <div class="fold-card" data-fold data-sortable>
+          <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico money" data-go="finance">¥</span><div class="col"><b>财务记账</b><div class="sub">本月支出 ¥2,340 · 月结余 ¥1,660</div></div><span class="fold-arr" data-go="finance" title="进入账本管理">›</span></div>
           <div class="fold-body">
             <div class="fb-stat"><div><em>本月支出</em><b>¥2,340</b></div><div><em>预算 ¥3,000</em><b>已用 78%</b></div></div>
             <div class="fb-bar"><i style="width:78%"></i></div>
@@ -769,25 +875,11 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
           </div>
         </div>
 
-        <div class="fold-card" data-fold>
-          <div class="fold-head"><span class="fold-ico health">♡</span><div class="col"><b>健康数据</b><div class="sub">本周运动 3 次 · 昨夜睡眠 7h12m</div></div><span class="fold-arr">›</span></div>
+        <div class="fold-card" data-fold data-sortable>
+          <div class="fold-head"><span class="drag" data-drag title="长按调整顺序">≡</span><span class="fold-ico health">♡</span><div class="col"><b>健康数据</b><div class="sub">本周运动 3 次 · 昨夜睡眠 7h12m</div></div><span class="fold-arr">›</span></div>
           <div class="fold-body">
             <div class="fb-stat"><div><em>睡眠</em><b>7h12m</b></div><div><em>运动</em><b>3 次</b></div><div><em>饮食记录</em><b>12 天</b></div></div>
             <div class="fb-note">每周健康训练回顾：运动、睡眠和恢复变化，给出下周记录建议。</div>
-          </div>
-        </div>
-
-        <div class="fold-card" data-fold>
-          <div class="fold-head"><span class="fold-ico task">☰</span><div class="col"><b>任务档期</b><div class="sub">进行中 2 项 · 为你推荐 4 项</div></div><span class="chip" data-go="quadrant" style="padding:5px 9px;font-size:11px">四象限 ›</span><span class="fold-arr">›</span></div>
-          <div class="fold-body">
-            <div class="fb-label">进行中</div>
-            <div class="mini-task">每晚早睡提醒与当日回顾 <em>每天 23:30</em></div>
-            <div class="mini-task">zoye 早睡作息计划 <em>第 4 天</em></div>
-            <div class="fb-label">为你推荐</div>
-            <div class="mini-task reco">每日优先事项简报 <em>＋</em></div>
-            <div class="mini-task reco">今日会议准备 <em>＋</em></div>
-            <div class="mini-task reco">每周项目进展汇总 <em>＋</em></div>
-            <div class="mini-task reco">截止事项提前检查 <em>＋</em></div>
           </div>
         </div>
       </div>
@@ -797,23 +889,47 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <div class="chat-top"><span class="back" data-go="today">‹</span><h1 style="margin:0;font-size:22px">四象限</h1><span class="round" data-toast="演示 · 按重要 / 紧急自动归类">⋯</span></div>
         <div class="prefbar">只整理「<b>收集备忘 / 工作学习 / 锻炼计划</b>」三类事；财务记账单独在账本里，不进四象限。</div>
         <div class="quad-grid">
-          <div class="quad-card qc1"><h4><i>I</i>重要且紧急</h4>
-            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论</div>
-            <div class="qt"><span>✓</span><em class="qsrc memo">收集备忘</em>投资项目讨论会材料，12/11 09:30 前备好</div>
-          </div>
-          <div class="quad-card qc2"><h4><i>II</i>重要不紧急</h4>
-            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>把 PPT 做完，同时补齐小程序图片和页面</div>
-            <div class="qt"><span>□</span><em class="qsrc sport">锻炼计划</em>本周三次力量训练，排到周二/四/六早上</div>
-          </div>
-          <div class="quad-card qc3"><h4><i>III</i>不重要但紧急</h4>
+          <div class="quad-card qc1"><h4><i>I</i>重要且紧急</h4><div class="qbody">
+            <div class="qt" data-edit-text="研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论"><span>□</span><em class="qsrc study">工作学习</em>研究淘宝店铺与各大店铺的逻辑，今天 18:00 前给结论</div>
+            <div class="qt" data-edit-text="投资项目讨论会材料，12/11 09:30 前备好"><span>✓</span><em class="qsrc memo">收集备忘</em>投资项目讨论会材料，12/11 09:30 前备好</div>
+          </div></div>
+          <div class="quad-card qc2"><h4><i>II</i>重要不紧急</h4><div class="qbody">
+            <div class="qt" data-edit-text="把 PPT 做完，同时补齐小程序图片和页面"><span>□</span><em class="qsrc study">工作学习</em>把 PPT 做完，同时补齐小程序图片和页面</div>
+            <div class="qt" data-edit-text="本周三次力量训练，排到周二/四/六早上"><span>□</span><em class="qsrc sport">锻炼计划</em>本周三次力量训练，排到周二/四/六早上</div>
+          </div></div>
+          <div class="quad-card qc3"><h4><i>III</i>不重要但紧急</h4><div class="qbody">
             <div class="qt" style="color:#A6AFB8;justify-content:center;border:0">没有任务</div>
-          </div>
-          <div class="quad-card qc4"><h4><i>IV</i>不重要不紧急</h4>
-            <div class="qt"><span>□</span><em class="qsrc memo">收集备忘</em>游戏陪玩这边落实，以及李哥那边的社交平台</div>
-            <div class="qt"><span>□</span><em class="qsrc study">工作学习</em>以后背 200 个以上的单词</div>
-            <div class="qt"><span>□</span><em class="qsrc sport">锻炼计划</em>晚饭后散步 30 分钟，睡前拉伸 10 分钟</div>
-          </div>
+          </div></div>
+          <div class="quad-card qc4"><h4><i>IV</i>不重要不紧急</h4><div class="qbody">
+            <div class="qt" data-edit-text="游戏陪玩这边落实，以及李哥那边的社交平台"><span>□</span><em class="qsrc memo">收集备忘</em>游戏陪玩这边落实，以及李哥那边的社交平台</div>
+            <div class="qt" data-edit-text="以后背 200 个以上的单词"><span>□</span><em class="qsrc study">工作学习</em>以后背 200 个以上的单词</div>
+            <div class="qt" data-edit-text="晚饭后散步 30 分钟，睡前拉伸 10 分钟"><span>□</span><em class="qsrc sport">锻炼计划</em>晚饭后散步 30 分钟，睡前拉伸 10 分钟</div>
+          </div></div>
         </div>
+      </div>
+
+
+      <!-- ===== 任务编辑（点任务进入，参考视频） ===== -->
+      <div class="page noTab" id="taskEdit">
+        <div class="chat-top"><span class="back" data-go="today">‹</span><span class="te-title">任务 <span class="te-drop">▾</span></span><span class="round" data-toast="演示 · 已收藏">⚑</span><span class="round" data-toast="演示 · 更多">⋯</span></div>
+        <div class="te-date" data-edit-picker><span class="te-box"></span><span id="teDateText">日期与提醒</span><span class="te-arr">›</span></div>
+        <input class="te-name" id="teName" value="投资项目讨论会">
+        <div class="te-sublabel">描述</div>
+        <textarea class="te-desc" id="teDescText" placeholder="补充议题、参会人、要带的材料…"></textarea>
+        <div class="te-subitem"><i></i><span id="teSubText">准备议程与材料</span></div>
+        <div class="te-tags"><span class="q1" data-edit-quad>重要且紧急</span><span class="rem" data-edit-remind>🔔 提前 15 分钟提醒</span></div>
+        <div class="te-toolbar"><span>🏷</span><span>☰</span><span>📎</span><span>A</span><span class="grow"></span><span>↶</span><span>↷</span><span>⌄</span></div>
+      </div>
+
+      <div class="addsheet" id="editPicker">
+        <div class="grab"></div><div class="close" data-tf="closeEditPicker" style="position:absolute;right:18px;top:18px">✕</div>
+        <h3>日期与提醒</h3>
+        <div class="ep-month" id="epMonth"></div>
+        <div class="tf-rem-label">重复</div>
+        <div class="ep-chips" id="epRepeat"><span class="on" data-eprepeat="不重复">不重复</span><span data-eprepeat="每天">每天</span><span data-eprepeat="每周">每周</span><span data-eprepeat="每月">每月</span></div>
+        <div class="tf-rem-label">提醒方式 · 可多选</div>
+        <div class="ep-chips" id="epWays"><span class="on" data-epway="应用内提醒">应用内提醒</span><span data-epway="手机闹钟">手机闹钟</span><span data-epway="微信消息">微信消息</span><span data-epway="QQ 消息">QQ 消息</span></div>
+        <button class="tf-primary" data-tf="saveEditPicker">保存日期与提醒</button>
       </div>
 
       <!-- ===== 记账详情 ===== -->
@@ -975,16 +1091,34 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       <div class="page" id="home">
       </div>
 
-      <!-- ===== 消息（分区：小伴 / 真人订单） ===== -->
-      <div class="page" id="messages">
-        <div class="chat-top"><h1 style="margin:0">消息</h1><div class="round">⋯</div></div>
+      <!-- ===== 消息（互动消息 / 小伴 / 真人订单 / 平台消息） ===== -->
+      <div class="page" id="messages" style="padding-bottom:110px">
+        <div class="chat-top"><h1 style="margin:0">消息</h1><div class="round" data-toast="演示 · 发起会话">＋</div></div>
+        <div class="group">互动消息 <span class="gsub">点击进入聊天 · 长按设置提醒方式</span></div>
+        <div class="msg-item inter-item" data-msg="睡觉脑袋"><div class="mico">↗</div><div class="col"><b>互动消息</b><div class="sub">睡觉脑袋 赞了你的图文 · 还有 3 条新互动</div></div><span class="msg-badge">4</span><span class="mtime">23分钟前</span></div>
+        <div class="msg-item" data-msg="振国"><div class="mico human">振</div><div class="col"><b>振国 <span style="color:#E88A3C">🔥重燃中 1/3</span></b><div class="sub">分享[评论]</div></div><span class="mtime">21:06</span></div>
+        <div class="msg-item" data-msg="姜汁儿"><div class="mico human">姜</div><div class="col"><b>姜汁儿 🔥246</b><div class="sub">[烟火]</div></div><span class="mtime">20:41</span></div>
+        <div class="msg-item" data-msg="冻冻脑子"><div class="mico human">冻</div><div class="col"><b>冻冻脑子 💧243</b><div class="sub">[表情]</div></div><span class="mtime">19:22</span></div>
         <div class="group">AI 小伴发来的消息</div>
-        <div class="msg-item"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 日程提醒</b><div class="sub">周一 14:30「投资项目讨论会」还有 15 分钟开始</div></div><span class="mtime">14:15</span></div>
-        <div class="msg-item"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 每日简报</b><div class="sub">今天有 3 条与你关注话题有关的内容</div></div><span class="mtime">08:00</span></div>
+        <div class="msg-item" data-msg="小伴 · 日程提醒"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 日程提醒</b><div class="sub">周一 14:30「投资项目讨论会」还有 15 分钟开始</div></div><span class="mtime">14:15</span></div>
+        <div class="msg-item" data-msg="小伴 · 每日简报"><div class="mico buddy">伴</div><div class="col"><b>小伴 · 每日简报</b><div class="sub">今天有 3 条与你关注话题有关的内容</div></div><span class="mtime">08:00</span></div>
         <div class="group">匹配到的真人订单 · 消息</div>
-        <div class="msg-item"><div class="mico human">李</div><div class="col"><b>李然的 AI 小伴</b><div class="sub">已匹配「行业研究」订单，想和你约个时间对需求</div></div><span class="mtime">11:20</span></div>
-        <div class="msg-item"><div class="mico human">周</div><div class="col"><b>周舟</b><div class="sub">订单已确认：本周复盘材料整理，预算已托管</div></div><span class="mtime">昨天</span></div>
-        <div class="msg-item"><div class="mico human">陈</div><div class="col"><b>陈曦的 AI 小伴</b><div class="sub">发来一份合作意向摘要，等你回复</div></div><span class="mtime">周一</span></div>
+        <div class="msg-item" data-msg="李然的 AI 小伴"><div class="mico human">李</div><div class="col"><b>李然的 AI 小伴</b><div class="sub">已匹配「行业研究」订单，想和你约个时间对需求</div></div><span class="mtime">11:20</span></div>
+        <div class="msg-item" data-msg="周舟"><div class="mico human">周</div><div class="col"><b>周舟</b><div class="sub">订单已确认：本周复盘材料整理，预算已托管</div></div><span class="mtime">昨天</span></div>
+        <div class="msg-item" data-msg="陈曦的 AI 小伴"><div class="mico human">陈</div><div class="col"><b>陈曦的 AI 小伴</b><div class="sub">发来一份合作意向摘要，等你回复</div></div><span class="mtime">周一</span></div>
+        <div class="group">平台消息</div>
+        <div class="msg-item" data-msg="Today 服务通知"><div class="mico" style="background:linear-gradient(145deg,#7BC8F6,#2F7CF6)">T</div><div class="col"><b>Today 服务通知</b><div class="sub">你的 12 月简报已生成，点击查看本周重点</div></div><span class="mtime">08:05</span></div>
+        <div class="msg-item" data-msg="隐私与安全中心"><div class="mico" style="background:linear-gradient(145deg,#7BD5C0,#38B79E)">安全</div><div class="col"><b>隐私与安全中心</b><div class="sub">连接应用权限已更新，可随时在设置中管理</div></div><span class="mtime">12/09</span></div>
+        <div class="msg-item" data-msg="订阅与会员"><div class="mico" style="background:linear-gradient(145deg,#F6C177,#E8A33D)">Pro</div><div class="col"><b>订阅与会员</b><div class="sub">12 月订阅已续费，权益保持不变</div></div><span class="mtime">12/01</span></div>
+        <div class="msg-menu" id="msgMenu">
+          <div data-msgact="设置提醒方式">🔔 设置提醒方式</div>
+          <div data-msgact="设为免打扰">🔕 设为免打扰</div>
+          <div data-msgact="取消置顶">📌 取消置顶</div>
+          <div data-msgact="不显示">👁 不显示</div>
+          <div data-msgact="拉黑">🚫 拉黑</div>
+          <div class="danger" data-msgact="删除">🗑 删除</div>
+          <div class="mm-sub" id="msgWays"><span data-msgway="应用内提醒" class="on">应用内提醒</span><span data-msgway="手机闹钟">手机闹钟</span><span data-msgway="微信消息">微信消息</span><span data-msgway="QQ 消息">QQ 消息</span></div>
+        </div>
       </div>
 
       <!-- ===== 会话历史（搜索入口） ===== -->
@@ -1039,19 +1173,18 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
         <div class="grab"></div>
         <h3 data-page-node-id="addTitle">添加到对话</h3>
         <div class="addgrp">
-          <div class="addrow" data-add="拍照"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>拍照</div>
-          <div class="addrow" data-add="上传图片"><span class="ai"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span>上传图片</div>
-        </div>
-        <div class="addsep"></div>
-        <div class="addgrp">
+          <div class="addrow" data-add="相机"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>相机</div>
+          <div class="addrow" data-add="相册"><span class="ai"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg></span>相册</div>
           <div class="addrow" data-add="上传文件"><span class="ai"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg></span>上传文件</div>
-          <div class="addrow" data-add="录制语音笔记"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>录制语音笔记</div>
+          <div class="addrow" data-add="录制语音笔记总结"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>录制语音笔记总结</div>
+          <div class="addrow" data-add="笔记画板"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z"/><path d="M8 9h8M8 12h5"/></svg></span>笔记画板</div>
           <div class="addrow" data-add="获取灵感"><span class="ai"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></span>获取灵感</div>
         </div>
         <div class="addsep"></div>
         <div class="addgrp">
           <div class="addrow sub" data-add="分析健康报告"><span class="ai"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 2.5-6 1.5 1H20"/></svg></span><span class="col"><b>分析健康报告</b><small>上传健康报告文件进行分析</small></span></div>
           <div class="addrow sub" data-add="记录饮食"><span class="ai"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.5 2-2 4-2 6h4c0-2-.5-4-2-6ZM16 9v12"/></svg></span><span class="col"><b>记录饮食</b><small>拍照记录每日饮食和营养摄入</small></span></div>
+          <div class="addrow sub" data-add="新增记忆档案"><span class="ai"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 10h8M8 14h6"/></svg></span><span class="col"><b>新增记忆档案</b><small>把重要的人、事和偏好存进记忆</small></span></div>
           <div class="addrow sub" data-add="快速记录"><span class="ai"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.2-4A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h4"/></svg></span><span class="col"><b>快速记录</b><small>告诉我任何健康信息 - 心情、体重、用药情况等</small></span></div>
         </div>
       </div>
@@ -1104,6 +1237,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     <button data-page-node-id="WvrAf5InICeyrA5eA17KbS" data-go="login">15 · 登录（APK 推断）</button>
     <button data-go="quadrant">16 · 四象限（重要 × 紧急）</button>
     <button data-go="finance">17 · 日常账本管理</button>
+    <button data-go="taskEdit">18 · 任务编辑页（点档期任务也可进入）</button>
 
     <div data-page-node-id="rf7wOxMbuibPrUEkeUDreq" class="hint">视觉取自真机采样：背景 <b data-page-node-id="xiQ3g0jykLbXw1IjTyle6h">#BCD2EB → #EEE3D4</b>，主蓝 <b data-page-node-id="3cFPkuph8tbBZqczThLlCu">#009AE7</b>，深色按钮 <b data-page-node-id="s9M98rXQycQ2ejH7VRukth">#313131</b>。小伴形象取自 APK 角色资源。<br data-page-node-id="RiavofHEtmX9uuJ60bGZdA"><br data-page-node-id="jW1pipa6AQVEC87FR38C0j">私人信息（昵称 zoye 等）为演示占位。</div>
   </aside>
@@ -1243,7 +1377,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var plan=planFor(selKey,0), html='';
     plan.forEach(function(x,idx){
       var type=x[3],done=x[4]?1:0;
-      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'"><span class="tl-check sq'+(done?' done':'')+'">'+(done?'✓':'')+'</span><span class="tl-time">'+x[0]+'–'+endTime(x[0])+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub"><span class="tl-tag '+type+'">'+(TYPE_LABEL[type]||'任务')+'</span>'+(x[2]||'&nbsp;')+'</div></div></div>';
+      html+='<div class="tl-item'+(done?' done':'')+'" data-idx="'+idx+'" data-tlidx="'+idx+'"><span class="tl-check sq'+(done?' done':'')+'">'+(done?'✓':'')+'</span><span class="tl-time">'+x[0]+'–'+endTime(x[0])+'</span><span class="tl-dot '+type+(done?' done':'')+'"></span><div class="tl-body"><b>'+x[1]+'</b><div class="tl-sub"><span class="tl-tag '+type+'">'+(TYPE_LABEL[type]||'任务')+'</span>'+(x[2]||'&nbsp;')+'</div></div></div>';
     });
     tl.innerHTML=html; tl.classList.remove('tl-fade'); void tl.offsetWidth; tl.classList.add('tl-fade');
     var p=selKey.split('/'),dow=WDN[new Date(2026,parseInt(p[0])-1,parseInt(p[1])).getDay()];
@@ -1252,8 +1386,17 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     if(selKey===TODAY_KEY) document.getElementById('topDate').textContent='12月11日 周五 · 晚上好';
     else document.getElementById('topDate').textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 周'+dow+' · 预览';
   }
-  function renderToday(){renderWeek();renderTimeline()}
-  function switchDay(key){selKey=key;calMonth.m=parseInt(key.split('/')[0])-1;renderWeek();renderTimeline()}
+  function renderToday(){renderWeek();renderTimeline();renderTaskFold()}
+  function renderTaskFold(){
+    var box=document.getElementById('taskFoldList');if(!box)return;
+    var arr=planFor(selKey,0),html='',n=0;
+    arr.forEach(function(x,i){if(x[3]==='life')return;n++;
+      html+='<div class="mini-task" data-edit-idx="'+i+'">'+x[0]+' '+x[1]+' <em>'+(x[4]?'已完成':'点开编辑')+'</em></div>';
+    });
+    box.innerHTML=html||'<div class="fb-note">这一天暂任务，点右下角 ＋ 添加</div>';
+    var sub=document.getElementById('taskFoldSub');if(sub)sub.textContent='今日 '+n+' 项 · 与上方日期同步';
+  }
+  function switchDay(key){selKey=key;calMonth.m=parseInt(key.split('/')[0])-1;renderWeek();renderTimeline();renderTaskFold()}
   function switchWeek(dir){
     var curParts=selKey.split('/');
     var dow=new Date(2026,parseInt(curParts[0])-1,parseInt(curParts[1])).getDay();
@@ -1271,12 +1414,13 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     document.getElementById('sheetDesc').textContent=s[2];
     mask.classList.add('show'); sheet.classList.add('show');
   }
-  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');var as=document.getElementById('addSheet');if(as)as.classList.remove('show');var tf=document.getElementById('taskFlow');if(tf)tf.classList.remove('show')}
+  function closeSheet(){mask.classList.remove('show');sheet.classList.remove('show');['addSheet','taskFlow','editPicker'].forEach(function(id){var e=document.getElementById(id);if(e)e.classList.remove('show')});var mm=document.getElementById('msgMenu');if(mm)mm.classList.remove('show')}
   function openAdd(){var as=document.getElementById('addSheet');mask.classList.add('show');if(as)as.classList.add('show')}
   function toast(t){var el=document.getElementById('toast');if(!el)return;el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1600)}
 
   /* ===== 加号任务流：点按文字 / 长按语音 / 日期象限 ===== */
-  var tfState={text:'',date:'12/11',time:'09:30',quad:'q1',type:'work'};
+  var tfState={text:'',date:'12/11',time:'09:30',quad:'q1',type:'work',remind:['应用内提醒']};
+  var TF_WAYS=['应用内提醒','手机闹钟','微信消息','QQ 消息'];
   var tfNames={q1:'重要且紧急',q2:'重要不紧急',q3:'不重要但紧急',q4:'不重要不紧急'};
   var pendingTasks=[];
   function tfParse(text){
@@ -1289,7 +1433,9 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   }
   function tfQuadHtml(){
     return '<div class="tf-quad-label">归到四象限 · 点一下即可改</div><div class="tf-quad">'+
-      Object.keys(tfNames).map(function(k){return '<span class="'+k+(tfState.quad===k?' on':'')+'" data-tfquad="'+k+'">'+tfNames[k]+'</span>'}).join('')+'</div>';
+      Object.keys(tfNames).map(function(k){return '<span class="'+k+(tfState.quad===k?' on':'')+'" data-tfquad="'+k+'">'+tfNames[k]+'</span>'}).join('')+'</div>'+
+      '<div class="tf-rem-label">提醒方式 · 可多选（授权后可让小伴通过微信 / QQ 发消息）</div><div class="tf-remind">'+
+      TF_WAYS.map(function(w){return '<span'+(tfState.remind.indexOf(w)>=0?' class="on"':'')+' data-tfway="'+w+'">'+w+'</span>'}).join('')+'</div>';
   }
   function openTaskFlow(step){
     closeSheet();
@@ -1300,17 +1446,17 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var body=document.getElementById('tfBody'),title=document.getElementById('tfTitle'),sub=document.getElementById('tfDesc');
     if(!body)return;
     title.textContent=step==='choose'?'添加任务':(step==='text'?'文字输入':'语音输入');
-    sub.textContent=step==='choose'?'选一种方式，识别后直接进预选':(step==='text'?'一句话就好，不用填日期表':'长按说，松手后直接进预选');
+    sub.textContent=step==='choose'?'选一种方式，识别后直接加入今天档期':(step==='text'?'一句话就好，小伴自动识别日期':'长按说，松手后自动建任务');
     if(step==='choose'){
       body.innerHTML='<div class="tf-row" data-tf="text"><span class="ti">✎</span><span class="col"><b>文字输入</b><small>例如：明天下午 2:30 准备讨论会</small></span></div>'+
         '<div class="tf-row" data-tf="voice"><span class="ti">🎙</span><span class="col"><b>语音输入</b><small>长按加号直接说，松手自动识别</small></span></div>';
     }else if(step==='text'){
       body.innerHTML='<textarea class="tf-input" id="tfText" placeholder="明天下午 2:30 提醒我准备投资项目讨论会">'+tfState.text+'</textarea>'+
-        tfQuadHtml()+'<button class="tf-primary" data-tf="recognize">识别并加入预选 →</button>';
+        tfQuadHtml()+'<button class="tf-primary" data-tf="recognize">识别并加入档期 →</button>';
     }else{
       body.innerHTML='<div class="tf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
         '<div class="tf-recognized"><b>正在听…</b><br>示例语音：明天下午 2:30 提醒我准备投资项目讨论会，30 分钟</div>'+
-        tfQuadHtml()+'<button class="tf-primary" data-tf="voiceDone">识别并加入预选 →</button>';
+        tfQuadHtml()+'<button class="tf-primary" data-tf="voiceDone">识别并加入档期 →</button>';
     }
   }
   function tfCreate(){
@@ -1319,12 +1465,11 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     tfParse(raw);
     var clean=tfState.text.replace(/明天|后天|今天|上午|下午|晚上|早上/g,'').trim()||'新任务';
     var arr=planFor(tfState.date,0);
-    arr.push([tfState.time,clean,tfNames[tfState.quad]+' · 预选',tfState.type,0]);
+    arr.push([tfState.time,clean,tfNames[tfState.quad]+' · '+(tfState.remind.join(' / ')||'无提醒'),tfState.type,0]);
     arr.sort(function(a,b){return a[0].localeCompare(b[0])});
     pendingTasks.unshift({text:clean,date:tfState.date,time:tfState.time,quad:tfState.quad});
-    renderPending();
     closeSheet();
-    if(tfState.date!==selKey){switchDay(tfState.date);toast('已加入预选 · '+tfState.date)}else{renderToday();toast('已加入预选')}
+    if(tfState.date!==selKey){switchDay(tfState.date);toast('已建任务 · '+tfState.date+' '+tfState.time)}else{renderToday();toast('已建任务 · '+tfState.time+' 加入今日档期')}
   }
   function renderPending(){
     var list=document.getElementById('pendingList'); if(!list)return;
@@ -1335,6 +1480,46 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       return '<div class="p-item '+t.quad+'"><em>'+t.date+' '+t.time+'</em><b>'+tfNames[t.quad]+'</b><span>'+t.text+'</span></div>';
     }).join('');
   }
+
+
+  /* ===== 点任务进编辑页（参考视频：标题 / 日期提醒 / 描述 / 清单 / 标签） ===== */
+  var editKey='',editIdx=-1;
+  function openTaskEdit(key,idx){
+    var arr=planFor(key,0),x=arr[idx]; if(!x)return;
+    editKey=key;editIdx=idx;
+    var nm=document.getElementById('teName'),ds=document.getElementById('teDescText'),dt=document.getElementById('teDateText'),sb=document.getElementById('teSubText');
+    if(nm)nm.value=x[1];if(ds)ds.value=x[2]||'';if(sb)sb.textContent=x[1];
+    var p=key.split('/');if(dt)dt.textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 · '+x[0]+'–'+endTime(x[0])+' · 提前 15 分钟';
+    go('taskEdit');
+  }
+  function openTaskEditFromText(text){
+    var arr=planFor(TODAY_KEY,0);
+    arr.push(['09:30',text,'工作学习 · 点开可继续编辑','work',0]);
+    arr.sort(function(a,b){return a[0].localeCompare(b[0])});
+    openTaskEdit(TODAY_KEY,arr.findIndex(function(x){return x[1]===text}));
+  }
+  function saveTaskEdit(){
+    var arr=planFor(editKey||TODAY_KEY,0),x=arr[editIdx>=0?editIdx:0];if(!x)return;
+    var nm=document.getElementById('teName'),ds=document.getElementById('teDescText');
+    if(nm&&nm.value.trim())x[1]=nm.value.trim();if(ds)x[2]=ds.value.trim();
+    renderToday();go('today');toast('已保存 · 任务与档期已同步');
+  }
+  function renderEpMonth(){
+    var wrap=document.getElementById('epMonth');if(!wrap)return;
+    var first=new Date(2026,calMonth.m,1),start=(first.getDay()+6)%7,days=new Date(2026,calMonth.m+1,0).getDate();
+    var h='<span class="ep-h">一</span><span class="ep-h">二</span><span class="ep-h">三</span><span class="ep-h">四</span><span class="ep-h">五</span><span class="ep-h">六</span><span class="ep-h">日</span>';
+    for(var i=0;i<start;i++)h+='<span class="blank"></span>';
+    for(var d=1;d<=days;d++){
+      var key=(calMonth.m+1)+'/'+d;
+      h+='<span class="day'+(key===editKey?' on':'')+'" data-epday="'+key+'">'+d+'</span>';
+    }
+    wrap.innerHTML=h;
+  }
+  function openEditPicker(){
+    var ep=document.getElementById('editPicker');if(!ep)return;
+    mask.classList.add('show');ep.classList.add('show');renderEpMonth();
+  }
+  function hideMsgMenu(){var m=document.getElementById('msgMenu');if(m)m.classList.remove('show')}
 
   function briefChat(){
     var chat=document.getElementById('chat'); if(!chat)return;
@@ -1361,6 +1546,22 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
   if(rnd) rnd.addEventListener('click',function(){var names=['小伴','团团','阿智','元气','星宝','小满'];var el=document.getElementById('aiNameInput');if(el){el.value=names[Math.floor(Math.random()*names.length)];el.focus()}});
   var nameIn=document.getElementById('nameInput');
   if(nameIn) nameIn.addEventListener('input',function(){var n=nameIn.value.trim()||'你';var els=document.querySelectorAll('.nameEcho');els.forEach(function(el){el.textContent=n})});
+
+  /* 长按：分类概览排序 / 消息提醒菜单 */
+  var sortFrom=null,sortT=null;
+  document.addEventListener('pointerdown',function(e){
+    var dr=e.target.closest('[data-drag]');
+    if(dr){var card=dr.closest('[data-sortable]');sortT=setTimeout(function(){sortFrom=card;card.classList.add('moving');toast('已进入排序 · 点另一项交换位置')},520);return}
+    var mi=e.target.closest('[data-msg]');
+    if(mi){var tm=setTimeout(function(){var mm=document.getElementById('msgMenu'),r=mi.getBoundingClientRect(),sr=screen.getBoundingClientRect();if(mm){mm.classList.add('show');mm.style.left=(r.left-sr.left+40)+'px';mm.style.top=Math.min(r.top-sr.top+16,sr.height-330)+'px';mm.dataset.msg=mi.dataset.msg}toast('设置「'+mi.dataset.msg+'」的提醒方式')},560);
+      var cl=function(){clearTimeout(tm);document.removeEventListener('pointerup',cl);document.removeEventListener('pointercancel',cl)};
+      document.addEventListener('pointerup',cl);document.addEventListener('pointercancel',cl);
+    }
+  },true);
+  document.addEventListener('pointerup',function(){clearTimeout(sortT)});
+  document.addEventListener('pointercancel',function(){clearTimeout(sortT)});
+  document.addEventListener('click',function(e){if(!e.target.closest('#msgMenu')&&!e.target.closest('[data-msg]'))hideMsgMenu()},true);
+
   document.addEventListener('click',function(e){
     var av=e.target.closest('[data-avatar]'); if(av){document.querySelectorAll('[data-avatar]').forEach(function(a){a.classList.remove('sel')});av.classList.add('sel');var im=av.querySelector('img'),ka=document.getElementById('knowAvatar');if(im&&ka)ka.src=im.src;return}
     var sc=e.target.closest('[data-scene]'); if(sc){sc.classList.toggle('on');return}
@@ -1370,7 +1571,7 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
     var s=e.target.closest('[data-sheet]'); if(s){openSheet(s.dataset.sheet);return}
     if(e.target.closest('[data-close]')||e.target===mask){closeSheet();return}
     var t=e.target.closest('.tab'); if(t){go(t.dataset.tab);return}
-    var br=e.target.closest('[data-brief]'); if(br){var bc=document.getElementById('briefCard');bc.classList.toggle('open');document.getElementById('briefSub').textContent=bc.classList.contains('open')?'已生成 · 今天重点 + 明后天准备':'今天 6 项安排 · 明后天 2 件要提前准备';return}
+    var br=e.target.closest('[data-brief]'); if(br){var bc=document.getElementById('briefCard');bc.classList.toggle('open');document.getElementById('briefSub').textContent=bc.classList.contains('open')?'已生成 · 重要节点 + 明后天准备':'今天重点 + 明后天准备 · 点开看重点节点';return}
     var bch=e.target.closest('[data-briefchat]'); if(bch){briefChat();return}
     var ct=e.target.closest('[data-cal-toggle]'); if(ct){var dp=document.getElementById('dayPanel');dp.classList.toggle('expanded');dp.classList.remove('picking');if(dp.classList.contains('expanded'))renderMonth();return}
     var mn=e.target.closest('[data-month]'); if(mn){var dp2=document.getElementById('dayPanel');calMonth.m=Math.max(0,Math.min(11,calMonth.m+parseInt(mn.dataset.month)));dp2.classList.add('expanded');dp2.classList.remove('picking');renderMonth();return}
@@ -1382,13 +1583,27 @@ h2{font-size:17px;margin:0 0 10px;font-weight:700}
       if(a==='close'){closeSheet();return}
       if(a==='text'||a==='voice'){renderTaskFlow(a);return}
       if(a==='recognize'||a==='voiceDone'||a==='create'){tfCreate();return}
+      if(a==='closeEditPicker'||a==='saveEditPicker'){closeSheet();return}
     }
     var qd=e.target.closest('[data-tfquad]'); if(qd){tfState.quad=qd.dataset.tfquad;document.querySelectorAll('[data-tfquad]').forEach(function(x){x.classList.toggle('on',x.dataset.tfquad===tfState.quad)});return}
+    var tw=e.target.closest('[data-tfway]'); if(tw){var w=tw.dataset.tfway,i=tfState.remind.indexOf(w);if(i>=0)tfState.remind.splice(i,1);else tfState.remind.push(w);tw.classList.toggle('on',i<0);return}
     var qb=e.target.closest('.quad-card .qt span'); if(qb){qb.classList.toggle('done');qb.textContent=qb.classList.contains('done')?'✓':'';return}
-    var fd=e.target.closest('[data-fold]'); if(fd){fd.classList.toggle('open');return}
+    var et=e.target.closest('[data-edit-text]'); if(et){openTaskEditFromText(et.dataset.editText);return}
+    var er=e.target.closest('[data-edit-idx]'); if(er){openTaskEdit(selKey,parseInt(er.dataset.editIdx));return}
+    var at=e.target.closest('[data-addtask]'); if(at){openTaskEditFromText(at.dataset.addtask);return}
+    var fd=e.target.closest('[data-fold]'); if(fd){if(sortFrom){if(sortFrom!==fd){var sib=sortFrom.nextElementSibling;sortFrom.parentNode.insertBefore(sortFrom,fd.nextElementSibling);fd.parentNode.insertBefore(fd,sib);sortFrom.classList.remove('moving');fd.classList.remove('moving');sortFrom=null;toast('顺序已调整')}else{sortFrom.classList.remove('moving');sortFrom=null}return}fd.classList.toggle('open');return}
     var wd=e.target.closest('.wday'); if(wd){switchDay(wd.dataset.key);return}
     var wk=e.target.closest('[data-week]'); if(wk){switchWeek(parseInt(wk.dataset.week));return}
-    var tk=e.target.closest('.tl-check'); if(tk){var it=tk.parentNode,idx=parseInt(it.dataset.idx),arr=planFor(selKey,0);arr[idx][4]=arr[idx][4]?0:1;renderTimeline();return}
+    var tk=e.target.closest('.tl-check'); if(tk){var it=tk.parentNode,idx=parseInt(it.dataset.idx),arr=planFor(selKey,0);arr[idx][4]=arr[idx][4]?0:1;renderToday();return}
+    var ti=e.target.closest('.tl-item'); if(ti){openTaskEdit(selKey,parseInt(ti.dataset.tlidx));return}
+    var epd=e.target.closest('[data-epday]'); if(epd){editKey=epd.dataset.epday;renderEpMonth();var dt=document.getElementById('teDateText'),p=editKey.split('/');if(dt)dt.textContent=parseInt(p[0])+'月'+parseInt(p[1])+'日 · 09:30–10:00 · 提前 15 分钟';return}
+    var epr=e.target.closest('[data-eprepeat]'); if(epr){document.querySelectorAll('[data-eprepeat]').forEach(function(x){x.classList.toggle('on',x===epr)});return}
+    var epw=e.target.closest('[data-epway]'); if(epw){epw.classList.toggle('on');return}
+    var edp=e.target.closest('[data-edit-picker]'); if(edp){openEditPicker();return}
+    var esv=e.target.closest('[data-tf="saveEditPicker"]'); if(esv){closeSheet();var ways=[];document.querySelectorAll('#epWays .on').forEach(function(x){ways.push(x.dataset.epway)});toast('已保存 · '+(ways.join(' / ')||'无提醒'));return}
+    var mi=e.target.closest('[data-msg]'); if(mi){hideMsgMenu();go('chat');return}
+    var mw=e.target.closest('[data-msgway]'); if(mw){mw.classList.toggle('on');return}
+    var ma=e.target.closest('[data-msgact]'); if(ma){hideMsgMenu();toast('演示 · '+ma.dataset.msgact);return}
     var tt=e.target.closest('[data-toast]'); if(tt){toast(tt.dataset.toast);return}
     var seg=e.target.closest('.seg span'); if(seg){seg.parentNode.querySelectorAll('span').forEach(function(x){x.classList.remove('on')});seg.classList.add('on');return}
     var chip=e.target.closest('.chip'); if(chip&&chip.parentNode.classList.contains('tabs-h')){chip.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});chip.classList.add('on')}
